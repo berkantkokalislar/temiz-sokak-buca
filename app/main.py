@@ -1,0 +1,26 @@
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+STATIC_KLASORU = Path(__file__).resolve().parent.parent / "static"
+
+app = FastAPI(
+    title="Temiz Sokak Buca",
+    description="Konteyner taşma bildirimi ve toplama önceliği API'si",
+    version="0.1.0",
+)
+
+
+@app.get("/health", tags=["sistem"])
+def health() -> dict[str, str]:
+    """Render bu adrese bakarak servisin ayakta olduğunu anlar."""
+    return {"durum": "ok"}
+
+
+# Yeni router'lar buraya eklenir, örnek:
+#   from app.routers import konteyner
+#   app.include_router(konteyner.router, prefix="/api")
+
+# Statik sayfalar EN SONDA bağlanır; yoksa API adreslerinin önüne geçer.
+app.mount("/", StaticFiles(directory=STATIC_KLASORU, html=True), name="static")

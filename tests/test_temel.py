@@ -1,0 +1,31 @@
+from fastapi.testclient import TestClient
+
+from app.db import baglanti_adresi
+from app.main import app
+from app.models import Base
+
+istemci = TestClient(app)
+
+
+def test_health_calisiyor():
+    yanit = istemci.get("/health")
+    assert yanit.status_code == 200
+    assert yanit.json() == {"durum": "ok"}
+
+
+def test_swagger_aciliyor():
+    assert istemci.get("/docs").status_code == 200
+
+
+def test_ana_sayfa_aciliyor():
+    yanit = istemci.get("/")
+    assert yanit.status_code == 200
+    assert "Temiz Sokak Buca" in yanit.text
+
+
+def test_dort_tablo_tanimli():
+    assert set(Base.metadata.tables) == {"mahalleler", "konteynerler", "olaylar", "bildirimler"}
+
+
+def test_supabase_adresi_psycopg_icin_cevriliyor():
+    assert baglanti_adresi("postgresql://u:p@h/db") == "postgresql+psycopg://u:p@h/db"
