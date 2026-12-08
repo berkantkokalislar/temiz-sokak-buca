@@ -1,0 +1,112 @@
+// TSB-8: Konteyner haritası
+//
+// Şimdilik sahte (mock) veriyle çalışıyor. Tarık'ın TSB-4'ü (GET /api/konteynerler)
+// birleşince MOCK_VERI'yi false yapman yeterli; başka bir şey değişmez.
+const MOCK_VERI = true;
+
+const ADRESLER = MOCK_VERI
+  ? { mahalleler: "/mock/mahalleler.json", konteynerler: "/mock/konteynerler.json" }
+  : { mahalleler: "/api/mahalleler", konteynerler: "/api/konteynerler" };
+
+const BUCA_MERKEZ = [38.3875, 27.165];
+const RENK = { acik: "#d64545", sorunsuz: "#2e8b57" };
+
+const harita = L.map("harita").setView(BUCA_MERKEZ, 14);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: "&copy; OpenStreetMap katkıcıları",
+}).addTo(harita);
+
+const katman = L.featureGroup().addTo(harita);
+const filtre = document.getElementById("mahalle-filtre");
+const durum = document.getElementById("durum");
+
+let mahalleAdlari = {}; // id -> ad
+let konteynerler = [];
+
+async function getir(adres) {
+  const yanit = await fetch(adres);
+  if (!yanit.ok) throw new Error(`${adres} → ${yanit.status}`);
+  return yanit.json();
+}
+
+// Kullanıcıdan gelmeyen veriyi de HTML'e koymadan önce kaçırıyoruz (XSS'e karşı)
+function guvenli(metin) {
+  const div = document.createElement("div");
+  div.textContent = metin ?? "";
+  return div.innerHTML;
+}
+
+function popupIcerigi(k) {
+  const durumEtiketi = k.acik_olay
+    ? '<span class="etiket-acik">Taşma bildirildi</span>'
+    : '<span class="etiket-sorunsuz">Sorun yok</span>';
+  return `
+    <p><strong>${guvenli(k.kod)}</strong> · ${guvenli(mahalleAdlari[k.mahalle_id])}</p>
+    <p>${guvenli(k.adres_tarifi) || "Adres tarifi yok"}</p>
+    <p>${durumEtiketi}</p>
+    <button type="button" class="tasma-bildir" data-konteyner-id="${Number(k.id)}">
+      Taşma bildir
+    </button>`;
+}
+
+function isaretcileriCiz() {
+  katman.clearLayers();
+  const secili = filtre.value;
+  const gosterilecek = secili
+    ? konteynerler.filter((k) => String(k.mahalle_id) === secili)
+    : konteynerler;
+
+  for (const k of gosterilecek) {
+    const renk = k.acik_olay ? RENK.acik : RENK.sorunsuz;
+    L.circleMarker([k.enlem, k.boylam], {
+      radius: 9,
+      color: "#ffffff",
+      weight: 2,
+      fillColor: renk,
+      fillOpacity: 0.95,
+    })
+      .bindPopup(popupIcerigi(k))
+      .addTo(katman);
+  }
+
+  if (gosterilecek.length > 0) {
+    harita.fitBounds(katman.getBounds(), { padding: [30, 30], maxZoom: 16 });
+  }
+  const acikSayisi = gosterilecek.filter((k) => k.acik_olay).length;
+  durum.classList.remove("hata");
+  durum.textContent = `${gosterilecek.length} konteyner gösteriliyor, ${acikSayisi} tanesinde taşma bildirildi.`;
+}
+
+// "Taşma bildir" butonu: formu TSB-9 açacak. Şimdilik olayı yayınlıyoruz,
+// TSB-9'da document.addEventListener("tasma-bildir", ...) ile yakalanacak.
+harita.on("popupopen", (e) => {
+  const buton = e.popup.getElement().querySelector(".tasma-bildir");
+  buton?.addEventListener("click", () => {
+    const konteynerId = Number(buton.dataset.konteynerId);
+    document.dispatchEvent(new CustomEvent("tasma-bildir", { detail: { konteynerId } }));
+  });
+});
+
+filtre.addEventListener("change", isaretcileriCiz);
+
+async function baslat() {
+  try {
+    const [mahalleler, gelenKonteynerler] = await Promise.all([
+      getir(ADRESLER.mahalleler),
+      getir(ADRESLER.konteynerler),
+    ]);
+    for (const m of mahalleler) {
+      mahalleAdlari[m.id] = m.ad;
+      filtre.add(new Option(m.ad, m.id));
+    }
+    konteynerler = gelenKonteynerler;
+    isaretcileriCiz();
+  } catch (hata) {
+    console.error(hata);
+    durum.classList.add("hata");
+    durum.textContent = "Konteynerler yüklenemedi. Sayfayı yenilemeyi deneyin.";
+  }
+}
+
+baslat();
