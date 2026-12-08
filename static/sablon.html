@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  ORTAK SAYFA ŞABLONU (TSB-8)
+  Yeni sayfa açarken bu dosyayı kopyala (ör. takip.html, seffaflik.html, panel.html):
+    1. <title> ve <h1>'i değiştir
+    2. Menüde kendi sayfanın bağlantısına aria-current="page" ekle (Harita'dakini sil)
+    3. İçeriği <main> içine yaz, kendi js dosyanı en alta ekle
+  Renkler ve ortak stiller static/css/stil.css'te.
+-->
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sayfa Adı · Temiz Sokak Buca</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="/css/stil.css" />
+  </head>
+  <body>
+    <header class="ust-menu">
+      <nav class="container">
+        <ul>
+          <li><a href="/" class="marka">Temiz Sokak Buca</a></li>
+        </ul>
+        <ul>
+          <li><a href="/">Harita</a></li>
+          <li><a href="/takip.html">Takip</a></li>
+          <li><a href="/seffaflik.html">Şeffaflık</a></li>
+          <li><a href="/panel.html">Belediye</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container sayfa">
+      <h1>Sayfa Adı</h1>
+      <p>İçerik buraya.</p>
+    </main>
+
+    <footer class="container sayfa-alt">Programlama 2 dönem projesi (öğrenci çalışması)</footer>
+
+    <!-- <script src="/js/sayfa-adi.js"></script> -->
+  </body>
+</html>
