@@ -1,0 +1,85 @@
+"""Veritabanı gerektiren testler için ortak hazırlık.
+
+Testler gerçek bir PostgreSQL'e ihtiyaç duyar (tek_acik_olay kısmi indeksi SQLite'ta yok).
+TEST_DATABASE_URL tanımlı değilse bu testler atlanır; CI'da tanımlı olduğu için hep çalışır.
+Yerelde: docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
+         export TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+
+DİKKAT: Bu veritabanındaki her şey silinir. Supabase adresini asla buraya yazmayın.
+"""
+
+import os
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import Session
+
+from app.db import baglanti_adresi, oturum_al
+from app.main import app
+from app.models import Konteyner, Mahalle
+from app.routers.bildirim import foto_kaydedici
+
+SEMA = Path(__file__).resolve().parent.parent / "sql" / "001_sema.sql"
+TEST_ADRESI = os.environ.get("TEST_DATABASE_URL")
+
+
+@pytest.fixture(scope="session")
+def motor():
+    if not TEST_ADRESI:
+        if os.environ.get("CI"):
+            pytest.fail("CI'da TEST_DATABASE_URL tanımlı olmalı")
+        pytest.skip("TEST_DATABASE_URL tanımlı değil; veritabanı testleri atlandı")
+    if "supabase" in TEST_ADRESI:
+        pytest.fail("Testler veritabanını siler; Supabase adresi kullanılamaz")
+
+    motor = create_engine(baglanti_adresi(TEST_ADRESI))
+    with motor.begin() as baglanti:
+        baglanti.execute(text("drop schema if exists public cascade; create schema public;"))
+    ham = motor.raw_connection()
+    try:
+        ham.cursor().execute(SEMA.read_text(encoding="utf-8"))
+        ham.commit()
+    finally:
+        ham.close()
+    yield motor
+    motor.dispose()
+
+
+@pytest.fixture
+def oturum(motor):
+    """Her test temiz tablolarla başlar: 1 mahalle, 2 aktif + 1 pasif konteyner."""
+    with motor.begin() as baglanti:
+        baglanti.execute(
+            text("truncate bildirimler, olaylar, konteynerler, mahalleler restart identity cascade")
+        )
+    with Session(motor) as s:
+        mahalle = Mahalle(ad="Kuruçeşme")
+        s.add(mahalle)
+        s.flush()
+        s.add_all(
+            [
+                Konteyner(kod="KNT-001", mahalle_id=mahalle.id, enlem=38.39, boylam=27.17),
+                Konteyner(kod="KNT-002", mahalle_id=mahalle.id, enlem=38.391, boylam=27.171),
+                Konteyner(
+                    kod="KNT-003", mahalle_id=mahalle.id, enlem=38.392, boylam=27.172, aktif=False
+                ),
+            ]
+        )
+        s.commit()
+        yield s
+
+
+@pytest.fixture
+def istemci(motor, oturum, monkeypatch):
+    monkeypatch.setenv("IP_TUZU", "test-tuzu")
+
+    def test_oturumu():
+        with Session(motor) as s:
+            yield s
+
+    app.dependency_overrides[oturum_al] = test_oturumu
+    app.dependency_overrides[foto_kaydedici] = lambda: lambda icerik, tur: "test/foto.jpg"
+    yield TestClient(app)
+    app.dependency_overrides.clear()

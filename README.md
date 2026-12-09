@@ -26,6 +26,17 @@ ruff check .
 pytest
 ```
 
+Veritabanı testleri `TEST_DATABASE_URL` tanımlı değilse atlanır; GitHub'daki CI'da her zaman çalışır.
+Yerelde de çalıştırmak için (Docker gerekir):
+
+```bash
+docker run -d --name tsb-test-db -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
+export TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+pytest
+```
+
+Bu veritabanındaki her şey testlerde silinir; Supabase adresini buraya yazmayın.
+
 ## Çalışma kuralları
 
 - `main`'e doğrudan push yok; her Jira kartı için bir dal ve bir PR.
