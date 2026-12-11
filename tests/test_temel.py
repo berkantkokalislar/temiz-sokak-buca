@@ -29,3 +29,20 @@ def test_dort_tablo_tanimli():
 
 def test_supabase_adresi_psycopg_icin_cevriliyor():
     assert baglanti_adresi("postgresql://u:p@h/db") == "postgresql+psycopg://u:p@h/db"
+
+
+def test_harita_dosyalari_sunuluyor():
+    for adres in ("/css/stil.css", "/js/harita.js", "/mock/konteynerler.json", "/sablon.html"):
+        assert istemci.get(adres).status_code == 200, adres
+
+
+def test_mock_veri_api_sozlesmesine_uygun():
+    mahalleler = istemci.get("/mock/mahalleler.json").json()
+    konteynerler = istemci.get("/mock/konteynerler.json").json()
+    mahalle_idleri = {m["id"] for m in mahalleler}
+    assert len(mahalleler) == 3
+    assert len(konteynerler) == 40
+    for k in konteynerler:
+        assert {"id", "kod", "mahalle_id", "enlem", "boylam", "adres_tarifi", "acik_olay"} <= set(k)
+        assert k["mahalle_id"] in mahalle_idleri
+        assert isinstance(k["acik_olay"], bool)

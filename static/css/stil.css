@@ -1,0 +1,181 @@
+/* Temiz Sokak Buca — ortak stil dosyası (TSB-8)
+   Tüm sayfalar Pico.css'ten sonra bu dosyayı yükler. Yeni sayfa için static/sablon.html'i kopyala. */
+
+:root {
+  --tsb-yesil: #2e8b57;
+  --tsb-kirmizi: #d64545;
+  --tsb-ust-yukseklik: 3.5rem;
+}
+
+/* Pico'nun mavi ana rengini projenin yeşiliyle değiştir */
+:root:not([data-theme="dark"]),
+[data-theme="light"] {
+  --pico-primary: #2e7d5b;
+  --pico-primary-hover: #246549;
+  --pico-primary-background: #2e7d5b;
+  --pico-primary-hover-background: #246549;
+}
+
+/* Üst menü */
+.ust-menu {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Leaflet katmanlarının üstünde kalsın */
+  background: var(--pico-background-color);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.ust-menu nav {
+  min-height: var(--tsb-ust-yukseklik);
+}
+
+.ust-menu .marka {
+  font-weight: 700;
+  color: var(--pico-primary);
+  text-decoration: none;
+}
+
+.ust-menu a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Telefonda menü bağlantıları alt alta değil, yan yana kaysın */
+@media (max-width: 576px) {
+  .ust-menu nav {
+    flex-wrap: wrap;
+  }
+  .ust-menu nav ul:last-child {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+.sayfa {
+  padding-block: 1rem;
+}
+
+.sayfa-alt {
+  padding-block: 1rem;
+  font-size: 0.85rem;
+  color: var(--pico-muted-color);
+  text-align: center;
+}
+
+/* Harita sayfası */
+.harita-ust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.harita-ust select {
+  margin-bottom: 0;
+  min-width: 12rem;
+}
+
+.lejant {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.nokta {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.nokta.yesil {
+  background: var(--tsb-yesil);
+}
+
+.nokta.kirmizi {
+  background: var(--tsb-kirmizi);
+}
+
+#harita {
+  height: calc(100vh - var(--tsb-ust-yukseklik) - 9rem);
+  min-height: 360px;
+  border-radius: var(--pico-border-radius);
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.durum-mesaji {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--pico-muted-color);
+}
+
+.durum-mesaji.hata {
+  color: var(--tsb-kirmizi);
+}
+
+/* Leaflet popup içeriği: Pico'nun büyük boşluklarını küçült */
+.leaflet-popup-content {
+  margin: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+.leaflet-popup-content p {
+  margin: 0.25rem 0;
+}
+
+.leaflet-popup-content button {
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.8rem;
+  width: 100%;
+}
+
+.etiket-acik {
+  color: var(--tsb-kirmizi);
+  font-weight: 600;
+}
+
+.etiket-sorunsuz {
+  color: var(--tsb-yesil);
+  font-weight: 600;
+}
+
+/* Pico, Leaflet'in role="button" bağlantılarını da buton gibi çiziyor; geri al */
+.leaflet-container a[role="button"] {
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+.leaflet-control-zoom a[role="button"] {
+  width: 32px;
+  height: 32px;
+  line-height: 30px;
+  font-size: 20px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+}
+
+.leaflet-control-zoom a[role="button"]:last-child {
+  border-bottom: none;
+}
+
+.leaflet-popup-close-button[role="button"] {
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  background: transparent;
+  border: none;
+  color: #757575;
+}
+
+.leaflet-popup-content {
+  padding-right: 0.75rem;
+}

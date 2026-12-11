@@ -5,12 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Temiz Sokak Buca</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/css/stil.css" />
   </head>
   <body>
-    <main class="container">
-      <h1>Temiz Sokak Buca</h1>
-      <p>Konteyner haritası yakında burada.</p>
-      <!-- TSB-8: harita bu sayfaya gelecek -->
+    <header class="ust-menu">
+      <nav class="container">
+        <ul>
+          <li><a href="/" class="marka">Temiz Sokak Buca</a></li>
+        </ul>
+        <ul>
+          <li><a href="/" aria-current="page">Harita</a></li>
+          <li><a href="/takip.html">Takip</a></li>
+          <li><a href="/seffaflik.html">Şeffaflık</a></li>
+          <li><a href="/panel.html">Belediye</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container sayfa">
+      <div class="harita-ust">
+        <label for="mahalle-filtre">
+          Mahalle
+          <select id="mahalle-filtre">
+            <option value="">Tüm mahalleler</option>
+          </select>
+        </label>
+        <div class="lejant" aria-label="Harita açıklaması">
+          <span><span class="nokta yesil"></span>Sorun yok</span>
+          <span><span class="nokta kirmizi"></span>Taşma bildirildi</span>
+        </div>
+      </div>
+
+      <div id="harita" role="region" aria-label="Konteyner haritası"></div>
+      <p id="durum" class="durum-mesaji" aria-live="polite">Konteynerler yükleniyor…</p>
     </main>
+
+    <footer class="container sayfa-alt">Programlama 2 dönem projesi (öğrenci çalışması) · Harita © OpenStreetMap katkıcıları</footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/js/harita.js"></script>
   </body>
 </html>
