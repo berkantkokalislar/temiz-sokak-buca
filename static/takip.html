@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bildirim takibi · Temiz Sokak Buca</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="/css/stil.css" />
+    <link rel="stylesheet" href="/css/takip.css" />
+  </head>
+  <body>
+    <header class="ust-menu">
+      <nav class="container">
+        <ul>
+          <li><a href="/" class="marka">Temiz Sokak Buca</a></li>
+        </ul>
+        <ul>
+          <li><a href="/">Harita</a></li>
+          <li><a href="/takip.html" aria-current="page">Takip</a></li>
+          <li><a href="/seffaflik.html">Şeffaflık</a></li>
+          <li><a href="/panel.html">Belediye</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container sayfa takip-sayfa">
+      <h1>Bildirim takibi</h1>
+      <p>Bildirim gönderdiğinizde aldığınız takip kodunu yazın.</p>
+
+      <form id="takip-form" role="search" novalidate>
+        <fieldset role="group">
+          <input
+            id="takip-kod"
+            name="kod"
+            type="text"
+            placeholder="TSB-7K2QX"
+            aria-label="Takip kodu"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          />
+          <button type="submit">Sorgula</button>
+        </fieldset>
+      </form>
+
+      <p id="takip-hata" class="takip-hata" role="alert" hidden></p>
+
+      <article id="takip-sonuc" hidden aria-live="polite">
+        <header>
+          <p class="takip-sonuc-kod" id="sonuc-takip-kodu"></p>
+          <p class="takip-konteyner" id="sonuc-konteyner"></p>
+        </header>
+
+        <ol class="durum-cizgisi">
+          <li id="adim-alindi" class="adim tamam">
+            <span class="adim-isaret" aria-hidden="true"></span>
+            <div>
+              <strong>Alındı</strong>
+              <small id="zaman-alindi"></small>
+            </div>
+          </li>
+          <li id="adim-toplandi" class="adim">
+            <span class="adim-isaret" aria-hidden="true"></span>
+            <div>
+              <strong>Toplandı</strong>
+              <small id="zaman-toplandi">Bekleniyor</small>
+            </div>
+          </li>
+        </ol>
+      </article>
+    </main>
+
+    <footer class="container sayfa-alt">Programlama 2 dönem projesi (öğrenci çalışması)</footer>
+
+    <script src="/js/takip.js"></script>
+  </body>
+</html>

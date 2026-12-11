@@ -1,0 +1,92 @@
+/* TSB-10: takip sayfasına özel stiller (ortak stiller stil.css'te) */
+
+.takip-sayfa {
+  max-width: 36rem;
+}
+
+.takip-hata {
+  color: var(--tsb-kirmizi);
+  font-weight: 600;
+}
+
+.takip-sonuc-kod {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--pico-primary);
+}
+
+.takip-konteyner {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+
+/* İki adımlı durum çizgisi: Alındı → Toplandı */
+.durum-cizgisi {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.durum-cizgisi .adim {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-bottom: 1.5rem;
+  list-style: none;
+}
+
+.durum-cizgisi .adim:last-child {
+  padding-bottom: 0;
+}
+
+/* Adımlar arasındaki dikey çizgi */
+.durum-cizgisi .adim:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 1.75rem;
+  bottom: 0.25rem;
+  width: 2px;
+  background: var(--pico-muted-border-color);
+}
+
+.adim-isaret {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--pico-muted-border-color);
+  background: var(--pico-background-color);
+}
+
+.adim strong {
+  display: block;
+  color: var(--pico-muted-color);
+}
+
+.adim small {
+  color: var(--pico-muted-color);
+}
+
+/* Tamamlanan adım: yeşil, içi dolu, onay işaretli */
+.adim.tamam .adim-isaret {
+  border-color: var(--tsb-yesil);
+  background: var(--tsb-yesil);
+  display: grid;
+  place-items: center;
+}
+
+.adim.tamam .adim-isaret::before {
+  content: "✓";
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.adim.tamam strong {
+  color: var(--pico-color);
+}
