@@ -88,10 +88,23 @@ def test_bos_aciklama_null_kaydedilir(istemci, oturum):
     assert oturum.scalars(select(Bildirim)).one().aciklama is None
 
 
-def test_takip_kodlari_benzersiz_ve_bicimli():
-    kodlar = {takip_kodu_uret() for _ in range(2000)}
-    assert len(kodlar) == 2000
-    assert all(re.fullmatch(r"TSB-[A-HJ-NP-Z2-9]{5}", k) for k in kodlar)
+def test_takip_kodu_bicimi():
+    for _ in range(200):
+        assert re.fullmatch(r"TSB-[A-HJ-NP-Z2-9]{5}", takip_kodu_uret())
+
+
+def test_takip_kodu_cakisirsa_yenisi_uretilir(oturum, monkeypatch):
+    """Rastgele kod nadiren de olsa var olan bir kodla aynı çıkabilir; o zaman yenisi denenir."""
+    import app.services.birlestirme as birlestirme
+
+    ilk = bildirim_kaydet(oturum, 1, "f/1.jpg", None, "hash1")
+    kodlar = iter([ilk.takip_kodu, "TSB-YENI2"])
+    monkeypatch.setattr(birlestirme, "takip_kodu_uret", lambda: next(kodlar))
+
+    ikinci = bildirim_kaydet(oturum, 1, "f/2.jpg", None, "hash2")
+    assert ikinci.takip_kodu == "TSB-YENI2"
+    assert ikinci.olay_bildirim_sayisi == 2
+    assert oturum.scalar(select(func.count()).select_from(Bildirim)) == 2
 
 
 def test_es_zamanli_bildirimlerde_tek_acik_olay_kalir(motor, oturum):
