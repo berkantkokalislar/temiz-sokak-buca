@@ -179,3 +179,65 @@
 .leaflet-popup-content {
   padding-right: 0.75rem;
 }
+
+/* TSB-9: bildirim formu (dialog) */
+#bildirim-dialog article {
+  width: min(32rem, 100%);
+}
+
+#bildirim-dialog header h2 {
+  margin-bottom: 0.25rem;
+}
+
+.bildirim-konteyner {
+  margin: 0;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.bildirim-onizleme {
+  display: block;
+  max-height: 12rem;
+  max-width: 100%;
+  margin: -0.5rem 0 1rem;
+  border-radius: var(--pico-border-radius);
+  object-fit: cover;
+}
+
+.istege-bagli {
+  color: var(--pico-muted-color);
+  font-weight: 400;
+}
+
+.bildirim-hata {
+  color: var(--tsb-kirmizi);
+  font-weight: 600;
+}
+
+#bildirim-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+#bildirim-dialog footer button {
+  width: auto;
+  margin-bottom: 0;
+}
+
+.bildirim-sonuc {
+  text-align: center;
+}
+
+.takip-kodu {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pico-primary);
+  margin: 0.25rem 0 0.75rem;
+  user-select: all;
+}
+
+.sonuc-ortak {
+  font-weight: 600;
+}
