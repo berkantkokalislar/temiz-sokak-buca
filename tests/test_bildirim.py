@@ -31,9 +31,9 @@ def test_ilk_bildirim_yeni_olay_acar(istemci, oturum):
     assert olay.durum == "acik" and olay.konteyner_id == 1
 
 
-def test_ikinci_bildirim_ayni_olaya_eklenir(istemci, oturum):
+def test_ikinci_bildirim_ayni_olaya_eklenir(istemci, ikinci_istemci, oturum):
     ilk = gonder(istemci).json()
-    ikinci = gonder(istemci).json()
+    ikinci = gonder(ikinci_istemci).json()
     assert ikinci["olay_id"] == ilk["olay_id"]
     assert ikinci["olay_bildirim_sayisi"] == 2
     assert ikinci["takip_kodu"] != ilk["takip_kodu"]
@@ -47,14 +47,14 @@ def test_farkli_konteynerlerin_olaylari_ayri(istemci):
     assert b["olay_bildirim_sayisi"] == 1
 
 
-def test_toplanan_olaydan_sonra_yeni_olay_acilir(istemci, oturum):
+def test_toplanan_olaydan_sonra_yeni_olay_acilir(istemci, ikinci_istemci, oturum):
     ilk = gonder(istemci).json()
     olay = oturum.get(Olay, ilk["olay_id"])
     olay.durum = "toplandi"
     olay.toplanma_zamani = func.now()
     oturum.commit()
 
-    yeni = gonder(istemci).json()
+    yeni = gonder(ikinci_istemci).json()
     assert yeni["olay_id"] != ilk["olay_id"]
     assert yeni["olay_bildirim_sayisi"] == 1
 
