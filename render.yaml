@@ -3,9 +3,9 @@ services:
     name: temiz-sokak-buca
     runtime: python
     plan: free
-    region: frankfurt
+    region: singapore  # Supabase projesi ap-southeast-1 (Singapur); aynı bölge = hızlı sorgu
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
