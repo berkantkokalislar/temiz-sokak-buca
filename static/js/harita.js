@@ -1,8 +1,8 @@
 // TSB-8: Konteyner haritası
 //
-// Şimdilik sahte (mock) veriyle çalışıyor. Tarık'ın TSB-4'ü (GET /api/konteynerler)
-// birleşince MOCK_VERI'yi false yapman yeterli; başka bir şey değişmez.
-const MOCK_VERI = true;
+// Veriyi gerçek API'den alıyor (TSB-4). Backend olmadan denemek istersen
+// MOCK_VERI'yi true yap: static/mock/ altındaki sahte dosyalar okunur.
+const MOCK_VERI = false;
 
 const ADRESLER = MOCK_VERI
   ? { mahalleler: "/mock/mahalleler.json", konteynerler: "/mock/konteynerler.json" }
@@ -50,7 +50,7 @@ function popupIcerigi(k) {
     </button>`;
 }
 
-function isaretcileriCiz() {
+function isaretcileriCiz(yakinlastir = true) {
   katman.clearLayers();
   const secili = filtre.value;
   const gosterilecek = secili
@@ -70,7 +70,7 @@ function isaretcileriCiz() {
       .addTo(katman);
   }
 
-  if (gosterilecek.length > 0) {
+  if (yakinlastir && gosterilecek.length > 0) {
     harita.fitBounds(katman.getBounds(), { padding: [30, 30], maxZoom: 16 });
   }
   const acikSayisi = gosterilecek.filter((k) => k.acik_olay).length;
@@ -84,11 +84,22 @@ harita.on("popupopen", (e) => {
   const buton = e.popup.getElement().querySelector(".tasma-bildir");
   buton?.addEventListener("click", () => {
     const konteynerId = Number(buton.dataset.konteynerId);
-    document.dispatchEvent(new CustomEvent("tasma-bildir", { detail: { konteynerId } }));
+    const kod = konteynerler.find((k) => k.id === konteynerId)?.kod;
+    document.dispatchEvent(new CustomEvent("tasma-bildir", { detail: { konteynerId, kod } }));
   });
 });
 
-filtre.addEventListener("change", isaretcileriCiz);
+filtre.addEventListener("change", () => isaretcileriCiz());
+
+// Form bildirimi gönderince (bildirim.js) o konteyneri sayfayı yenilemeden kırmızı yap.
+// Haritayı yeniden yakınlaştırmıyoruz ki kullanıcının baktığı yer kaybolmasın.
+document.addEventListener("bildirim-gonderildi", (e) => {
+  const k = konteynerler.find((x) => x.id === e.detail.konteynerId);
+  if (k && !k.acik_olay) {
+    k.acik_olay = true;
+    isaretcileriCiz(false);
+  }
+});
 
 async function baslat() {
   try {
