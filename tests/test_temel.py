@@ -46,3 +46,14 @@ def test_mock_veri_api_sozlesmesine_uygun():
         assert {"id", "kod", "mahalle_id", "enlem", "boylam", "adres_tarifi", "acik_olay"} <= set(k)
         assert k["mahalle_id"] in mahalle_idleri
         assert isinstance(k["acik_olay"], bool)
+
+
+def test_bildirim_formu_ana_sayfada():
+    yanit = istemci.get("/")
+    assert 'id="bildirim-dialog"' in yanit.text
+    assert 'name="foto"' in yanit.text
+    assert "/js/bildirim.js" in yanit.text
+
+
+def test_bildirim_js_sunuluyor():
+    assert istemci.get("/js/bildirim.js").status_code == 200
