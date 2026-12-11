@@ -22,3 +22,22 @@ class TakipYaniti(BaseModel):
     mahalle: str
     bildirim_zamani: datetime
     toplanma_zamani: datetime | None
+
+
+class MahalleYaniti(BaseModel):
+    """GET /api/mahalleler satırı."""
+
+    id: int
+    ad: str
+
+
+class KonteynerYaniti(BaseModel):
+    """GET /api/konteynerler satırı. Ayşe'nin static/mock/konteynerler.json'u ile aynı alanlar."""
+
+    id: int
+    kod: str
+    mahalle_id: int
+    enlem: float
+    boylam: float
+    adres_tarifi: str | None
+    acik_olay: bool
