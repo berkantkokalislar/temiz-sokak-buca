@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import bildirim, takip
+from app.routers import bildirim, konteyner, takip
 
 STATIC_KLASORU = Path(__file__).resolve().parent.parent / "static"
 
@@ -22,6 +22,7 @@ def health() -> dict[str, str]:
 
 # Yeni router'lar buraya eklenir (önek "/api" router dosyasında tanımlı)
 app.include_router(bildirim.router)
+app.include_router(konteyner.router)
 app.include_router(takip.router)
 
 # Statik sayfalar EN SONDA bağlanır; yoksa API adreslerinin önüne geçer.
