@@ -83,3 +83,9 @@ def istemci(motor, oturum, monkeypatch):
     app.dependency_overrides[foto_kaydedici] = lambda: lambda icerik, tur: "test/foto.jpg"
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def ikinci_istemci(istemci):
+    """Başka bir IP'den gelen istemci (TSB-11 spam kuralı aynı IP'yi 1 saat engelliyor)."""
+    return TestClient(app, client=("10.0.0.2", 50000))

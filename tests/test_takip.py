@@ -38,9 +38,9 @@ def test_toplanan_olay_toplandi_ve_zamani_gorunur(istemci, oturum):
     assert govde["toplanma_zamani"] is not None
 
 
-def test_ayni_olaydaki_tum_kodlar_ayni_durumu_gorur(istemci, oturum):
+def test_ayni_olaydaki_tum_kodlar_ayni_durumu_gorur(istemci, ikinci_istemci, oturum):
     a = bildir(istemci)
-    b = bildir(istemci)
+    b = bildir(ikinci_istemci)
     olay = oturum.get(Olay, a["olay_id"])
     olay.durum = "toplandi"
     olay.toplanma_zamani = func.now()
