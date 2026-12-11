@@ -43,7 +43,65 @@
 
     <footer class="container sayfa-alt">Programlama 2 dönem projesi (öğrenci çalışması) · Harita © OpenStreetMap katkıcıları</footer>
 
+    <!-- TSB-9: "Taşma bildir" butonuyla açılan bildirim formu -->
+    <dialog id="bildirim-dialog" aria-labelledby="bildirim-baslik">
+      <article>
+        <header>
+          <h2 id="bildirim-baslik">Taşma bildir</h2>
+          <p id="bildirim-konteyner" class="bildirim-konteyner"></p>
+        </header>
+
+        <form id="bildirim-form" novalidate>
+          <input type="hidden" name="konteyner_id" />
+
+          <label for="bildirim-foto">
+            Fotoğraf
+            <input
+              type="file"
+              id="bildirim-foto"
+              name="foto"
+              accept="image/jpeg,image/png"
+              capture="environment"
+              required
+            />
+            <small>JPEG veya PNG, en fazla 5 MB. Telefonda kamera doğrudan açılır.</small>
+          </label>
+          <img id="bildirim-onizleme" class="bildirim-onizleme" alt="Seçilen fotoğrafın önizlemesi" hidden />
+
+          <label for="bildirim-aciklama">
+            Açıklama <span class="istege-bagli">(isteğe bağlı)</span>
+            <textarea
+              id="bildirim-aciklama"
+              name="aciklama"
+              maxlength="500"
+              rows="3"
+              placeholder="Örneğin: Çöpler yere taşmış, kötü koku var."
+            ></textarea>
+          </label>
+
+          <p id="bildirim-hata" class="bildirim-hata" role="alert" hidden></p>
+
+          <footer>
+            <button type="button" class="secondary" data-kapat>Vazgeç</button>
+            <button type="submit">Gönder</button>
+          </footer>
+        </form>
+
+        <section id="bildirim-sonuc" class="bildirim-sonuc" hidden aria-live="polite">
+          <p>Bildiriminiz alındı. Takip kodunuz:</p>
+          <p class="takip-kodu" id="sonuc-kod"></p>
+          <button type="button" id="kopyala-buton" class="outline">Kodu kopyala</button>
+          <p id="sonuc-ortak" class="sonuc-ortak" hidden></p>
+          <p><a id="sonuc-takip-linki" href="/takip.html">Bildiriminizin durumunu takip edin</a></p>
+          <footer>
+            <button type="button" data-kapat>Kapat</button>
+          </footer>
+        </section>
+      </article>
+    </dialog>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/js/harita.js"></script>
+    <script src="/js/bildirim.js"></script>
   </body>
 </html>
