@@ -40,7 +40,7 @@ def test_mock_veri_api_sozlesmesine_uygun():
     mahalleler = istemci.get("/mock/mahalleler.json").json()
     konteynerler = istemci.get("/mock/konteynerler.json").json()
     mahalle_idleri = {m["id"] for m in mahalleler}
-    assert len(mahalleler) == 3
+    assert len(mahalleler) == 1  # örnek veri yalnızca Adatepe (TSB-3)
     assert len(konteynerler) == 40
     for k in konteynerler:
         assert {"id", "kod", "mahalle_id", "enlem", "boylam", "adres_tarifi", "acik_olay"} <= set(k)
