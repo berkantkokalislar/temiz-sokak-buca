@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Şeffaflık panosu · Temiz Sokak Buca</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="/css/stil.css" />
+    <link rel="stylesheet" href="/css/seffaflik.css" />
+  </head>
+  <body>
+    <header class="ust-menu">
+      <nav class="container">
+        <ul>
+          <li><a href="/" class="marka">Temiz Sokak Buca</a></li>
+        </ul>
+        <ul>
+          <li><a href="/">Harita</a></li>
+          <li><a href="/takip.html">Takip</a></li>
+          <li><a href="/seffaflik.html" aria-current="page">Şeffaflık</a></li>
+          <li><a href="/panel.html">Belediye</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container sayfa seffaflik">
+      <div class="sf-bas">
+        <div>
+          <h1>Şeffaflık panosu</h1>
+          <p class="sf-giris">Son 30 günde toplanan konteyner taşmaları ve ortalama toplanma süresi.</p>
+        </div>
+      </div>
+
+      <p id="sf-ozet" class="sf-ozet" aria-live="polite">Veriler yükleniyor…</p>
+
+      <table id="sf-tablo" class="sf-tablo" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Mahalle</th>
+            <th scope="col" class="sf-sayi">Toplanan taşma</th>
+            <th scope="col">Ortalama süre</th>
+            <th scope="col" class="sf-cetvel-baslik">
+              <span class="gorunmez">Süre çizelgesi</span>
+              <div id="sf-cetvel" class="sf-cetvel" aria-hidden="true"></div>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="sf-satirlar"></tbody>
+      </table>
+
+      <p id="sf-mesaj" class="sf-mesaj" role="status" hidden></p>
+
+      <p class="sf-not">
+        Süre, bir konteyner için gelen ilk bildirimden belediye ekibinin onu “Toplandı” olarak
+        işaretlemesine kadar geçen zamandır. Aynı konteynere gelen bildirimler tek taşma sayılır.
+      </p>
+    </main>
+
+    <footer class="container sayfa-alt">Programlama 2 dönem projesi (öğrenci çalışması)</footer>
+
+    <script src="/js/seffaflik.js"></script>
+  </body>
+</html>

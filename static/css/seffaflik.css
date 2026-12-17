@@ -1,0 +1,193 @@
+/* TSB-20: Şeffaflık panosu. Ortak stiller stil.css'te; bu dosya yalnızca bu sayfa için.
+   Süre çubuğu sitenin ana yeşilini kullanır. Kırmızı/turuncu/sarı kullanılmıyor,
+   çünkü haritada ve panelde onlar öncelik skoru anlamı taşıyor. */
+
+.seffaflik {
+  --sf-cubuk: var(--pico-primary);
+  --sf-cubuk-iz: color-mix(in srgb, var(--pico-primary) 12%, transparent);
+  --sf-cizgi: color-mix(in srgb, var(--pico-color) 16%, transparent);
+  max-width: 60rem;
+}
+
+/* Başlık */
+.sf-bas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sf-bas h1 {
+  margin-bottom: 0.5rem;
+}
+
+.sf-giris {
+  max-width: 34rem;
+  color: var(--pico-muted-color);
+}
+
+
+/* Özet cümlesi */
+.sf-ozet {
+  max-width: 36rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--pico-color);
+}
+
+/* Tablo */
+.sf-tablo {
+  table-layout: fixed;
+}
+
+.sf-tablo th:nth-child(1) {
+  width: 22%;
+}
+
+.sf-tablo th:nth-child(2) {
+  width: 16%;
+}
+
+.sf-tablo th:nth-child(3) {
+  width: 20%;
+}
+
+.sf-tablo .sf-sayi {
+  text-align: right;
+  padding-right: 2rem;
+}
+
+.sf-tablo td,
+.sf-tablo tbody th {
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-tablo tbody th {
+  font-weight: 600;
+}
+
+/* Süre çizelgesi: başlıktaki cetvel ve her satırdaki çubuk aynı ölçeği kullanır */
+.sf-cetvel-baslik {
+  vertical-align: bottom;
+}
+
+.sf-cetvel {
+  position: relative;
+  height: 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--pico-muted-color);
+}
+
+.sf-cetvel span {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.sf-cetvel span:first-child {
+  transform: none;
+}
+
+.sf-cetvel span:last-child {
+  transform: translateX(-100%);
+}
+
+.sf-cubuk {
+  position: relative;
+  height: 1rem;
+  border-radius: 0.25rem;
+  background:
+    repeating-linear-gradient(to right, var(--sf-cizgi) 0 1px, transparent 1px var(--adim)),
+    var(--sf-cubuk-iz);
+  overflow: hidden;
+}
+
+.sf-cubuk span {
+  display: block;
+  height: 100%;
+  background: var(--sf-cubuk);
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+
+/* Boş ve hata mesajları */
+.sf-mesaj {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--pico-primary);
+  background: var(--pico-card-background-color);
+}
+
+.sf-mesaj.hata {
+  border-left-color: var(--tsb-kirmizi);
+}
+
+.sf-not {
+  max-width: 40rem;
+  font-size: 0.9rem;
+  color: var(--pico-muted-color);
+}
+
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Telefon: tablo satırları kart düzenine geçer */
+@media (max-width: 576px) {
+  .sf-ozet {
+    font-size: 1.1rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .sf-tablo,
+  .sf-tablo tbody,
+  .sf-tablo tr,
+  .sf-tablo th,
+  .sf-tablo td {
+    display: block;
+    width: auto !important;
+  }
+
+  .sf-tablo thead {
+    display: none;
+  }
+
+  .sf-tablo tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+  }
+
+  .sf-tablo tr > * {
+    padding: 0;
+    border: none;
+  }
+
+  .sf-tablo .sf-sayi {
+    padding-right: 0;
+  }
+
+  .sf-tablo .sf-sayi::after {
+    content: " " attr(data-etiket);
+    color: var(--pico-muted-color);
+  }
+
+  .sf-tablo .sf-sure,
+  .sf-tablo td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sf-tablo .sf-sure {
+    color: var(--pico-muted-color);
+  }
+}

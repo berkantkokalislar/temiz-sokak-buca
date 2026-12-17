@@ -1,0 +1,67 @@
+[
+  {
+    "id": 45,
+    "konteyner_id": 12,
+    "konteyner_kod": "ADT-12",
+    "adres_tarifi": "Market önü",
+    "enlem": 38.387868,
+    "boylam": 27.163896,
+    "bildirim_sayisi": 5,
+    "acilis_zamani": "2026-12-16T16:00:00Z",
+    "bekleme_saati": 26,
+    "hassas_yakin": true,
+    "skor": 96
+  },
+  {
+    "id": 42,
+    "konteyner_id": 7,
+    "konteyner_kod": "ADT-07",
+    "adres_tarifi": "Muhtarlık önü",
+    "enlem": 38.384396,
+    "boylam": 27.169269,
+    "bildirim_sayisi": 4,
+    "acilis_zamani": "2026-12-16T14:00:00Z",
+    "bekleme_saati": 28,
+    "hassas_yakin": false,
+    "skor": 68
+  },
+  {
+    "id": 47,
+    "konteyner_id": 21,
+    "konteyner_kod": "ADT-21",
+    "adres_tarifi": "Sokak köşesi",
+    "enlem": 38.384625,
+    "boylam": 27.163998,
+    "bildirim_sayisi": 4,
+    "acilis_zamani": "2026-12-16T20:00:00Z",
+    "bekleme_saati": 22,
+    "hassas_yakin": false,
+    "skor": 62
+  },
+  {
+    "id": 44,
+    "konteyner_id": 3,
+    "konteyner_kod": "ADT-03",
+    "adres_tarifi": "Cami yanı",
+    "enlem": 38.385287,
+    "boylam": 27.164657,
+    "bildirim_sayisi": 3,
+    "acilis_zamani": "2026-12-16T14:00:00Z",
+    "bekleme_saati": 28,
+    "hassas_yakin": false,
+    "skor": 58
+  },
+  {
+    "id": 48,
+    "konteyner_id": 30,
+    "konteyner_kod": "ADT-30",
+    "adres_tarifi": "Park girişi",
+    "enlem": 38.387117,
+    "boylam": 27.16673,
+    "bildirim_sayisi": 2,
+    "acilis_zamani": "2026-12-17T06:00:00Z",
+    "bekleme_saati": 12,
+    "hassas_yakin": false,
+    "skor": 32
+  }
+]
