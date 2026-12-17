@@ -65,3 +65,38 @@ class KullaniciYaniti(BaseModel):
 
     eposta: str
     rol: Literal["ekip", "yonetici"]
+
+
+# --- TSB-14: belediye paneli olay listesi ve detayı ---
+
+
+class OlayOzeti(BaseModel):
+    """GET /api/olaylar satırı. Ayşe'nin static/mock/olaylar.json'u ile aynı alanlar."""
+
+    id: int
+    konteyner_id: int
+    konteyner_kod: str
+    adres_tarifi: str | None
+    enlem: float
+    boylam: float
+    bildirim_sayisi: int
+    acilis_zamani: datetime
+    bekleme_saati: int
+    hassas_yakin: bool
+    skor: int
+
+
+class BildirimOzeti(BaseModel):
+    """Olay detayındaki bildirim. foto_url 5 dk geçerli; alınamazsa null."""
+
+    foto_url: str | None
+    aciklama: str | None
+    olusturma_zamani: datetime
+
+
+class OlayDetayi(OlayOzeti):
+    """GET /api/olaylar/{id}. Toplanmış olayda bekleme ve skor toplanma anına göre hesaplanır."""
+
+    durum: Literal["acik", "toplandi"]
+    toplanma_zamani: datetime | None
+    bildirimler: list[BildirimOzeti]
