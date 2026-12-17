@@ -135,3 +135,12 @@ def test_imzali_baglanti_suresi_ve_adresi_dogru(monkeypatch):
     assert (
         baglanti == "https://ornek.supabase.co/storage/v1/object/sign/fotograflar/abc.jpg?token=t"
     )
+
+
+def test_cok_buyuk_fotograf_reddedilir(monkeypatch):
+    """TSB-30: piksel sınırının 2 katını aşan görüntü FotoIslenemedi'ye dönüşür."""
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 1000)
+    cikti = io.BytesIO()
+    Image.new("RGB", (100, 100), (10, 20, 30)).save(cikti, "PNG")
+    with pytest.raises(foto.FotoIslenemedi):
+        foto._temizle_ve_kucult(cikti.getvalue(), "image/png")

@@ -50,7 +50,10 @@ def bildirim_gonder(
     if yakin_zamanda_bildirdi_mi(oturum, konteyner_id, istemci_hash):
         raise HTTPException(429, "Bu konteyner için son 1 saatte zaten bildirim gönderdiniz")
 
-    foto_yolu = kaydet(icerik, icerik_turu)
+    try:
+        foto_yolu = kaydet(icerik, icerik_turu)
+    except foto.FotoIslenemedi:
+        raise HTTPException(422, "Fotoğraf açılamadı, başka bir fotoğraf deneyin") from None
     aciklama = (aciklama or "").strip() or None
 
     try:

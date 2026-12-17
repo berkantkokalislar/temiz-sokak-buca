@@ -54,8 +54,10 @@
         <form id="bildirim-form" novalidate>
           <input type="hidden" name="konteyner_id" />
 
-          <label for="bildirim-foto">
-            Fotoğraf
+          <!-- Tarayıcının İngilizce "Choose File" butonu yerine Türkçe buton.
+               Asıl dosya kutusu görünmez ama hâlâ formun parçası. -->
+          <p class="foto-baslik">Fotoğraf</p>
+          <div class="foto-secici">
             <input
               type="file"
               id="bildirim-foto"
@@ -64,8 +66,10 @@
               capture="environment"
               required
             />
-            <small>JPEG veya PNG, en fazla 5 MB. Telefonda kamera doğrudan açılır.</small>
-          </label>
+            <label for="bildirim-foto" role="button" class="secondary foto-buton">📷 Fotoğraf çek veya seç</label>
+            <span id="foto-adi" class="foto-adi">Henüz fotoğraf seçilmedi</span>
+          </div>
+          <small class="foto-ipucu">JPEG veya PNG, en fazla 5 MB. Telefonda kamera doğrudan açılır.</small>
           <img id="bildirim-onizleme" class="bildirim-onizleme" alt="Seçilen fotoğrafın önizlemesi" hidden />
 
           <label for="bildirim-aciklama">

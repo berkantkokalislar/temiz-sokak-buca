@@ -18,6 +18,21 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(harita);
 
 const katman = L.featureGroup().addTo(harita);
+
+// Telefonda harita, menü ve filtreden sonra kalan ekran yüksekliğini tam doldursun.
+// Böylece haritanın altı ekran dışında kalmaz ve sayfayı kaydırmak gerekmez.
+const haritaKutusu = document.getElementById("harita");
+function haritayiEkranaSigdir() {
+  if (window.innerWidth > 576) {
+    haritaKutusu.style.height = ""; // masaüstünde stil.css'teki yükseklik geçerli
+  } else {
+    const ust = haritaKutusu.getBoundingClientRect().top + window.scrollY;
+    haritaKutusu.style.height = Math.max(300, window.innerHeight - ust - 12) + "px";
+  }
+  harita.invalidateSize();
+}
+haritayiEkranaSigdir();
+window.addEventListener("resize", haritayiEkranaSigdir);
 const filtre = document.getElementById("mahalle-filtre");
 const durum = document.getElementById("durum");
 
