@@ -27,6 +27,8 @@ const sonucOrtak = document.getElementById("sonuc-ortak");
 const takipLinki = document.getElementById("sonuc-takip-linki");
 const kopyalaButon = document.getElementById("kopyala-buton");
 const gonderButon = form.querySelector("[type=submit]");
+const fotoAdi = document.getElementById("foto-adi");
+const FOTO_YOK = "Henüz fotoğraf seçilmedi";
 
 let onizlemeAdresi = null;
 
@@ -58,6 +60,7 @@ function fotoKontrol(foto) {
 // 1) Haritadan gelen olayla formu aç
 document.addEventListener("tasma-bildir", (e) => {
   form.reset();
+  fotoAdi.textContent = FOTO_YOK;
   hataGizle();
   onizlemeyiTemizle();
   form.hidden = false;
@@ -73,6 +76,7 @@ form.foto.addEventListener("change", () => {
   hataGizle();
   onizlemeyiTemizle();
   const foto = form.foto.files[0];
+  fotoAdi.textContent = foto ? foto.name : FOTO_YOK;
   if (!foto) return;
 
   const sorun = fotoKontrol(foto);

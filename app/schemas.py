@@ -111,3 +111,12 @@ class ToplandiYaniti(BaseModel):
     id: int
     durum: Literal["toplandi"]
     toplanma_zamani: datetime
+
+
+# --- TSB-16 ---
+class SeffaflikSatiri(BaseModel):
+    """GET /api/seffaflik satırı. Ayşe'nin şeffaflık sayfası bu alanları kullanıyor."""
+
+    mahalle: str
+    toplanan_olay: int
+    ort_saat: float
