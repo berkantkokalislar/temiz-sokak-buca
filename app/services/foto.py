@@ -18,6 +18,11 @@ import uuid
 import httpx
 from PIL import Image, ImageOps
 
+# Çok büyük (sıkıştırma bombası) görüntüleri reddet. Pillow bu sınırın 1 katında yalnızca uyarır,
+# 2 katında DecompressionBombError atar: hata sınırı 50M piksel olur, 48 MP telefon fotoğrafları
+# geçer, Render'ın 512 MB belleği korunur.
+Image.MAX_IMAGE_PIXELS = 25_000_000
+
 BUCKET = "fotograflar"
 AZAMI_KENAR = 1280  # piksel; uzun kenar bu değeri geçerse orantılı küçültülür
 JPEG_KALITE = 85
@@ -38,7 +43,7 @@ def _temizle_ve_kucult(icerik: bytes, icerik_turu: str) -> bytes:
             # Döndürme bilgisini (EXIF Orientation) görüntüye uygula; etiketi bundan sonra atacağız.
             resim = ImageOps.exif_transpose(kaynak)
             resim.load()
-    except (OSError, ValueError) as hata:
+    except (OSError, ValueError, Image.DecompressionBombError) as hata:
         raise FotoIslenemedi("Fotoğraf çözümlenemedi") from hata
 
     if max(resim.size) > AZAMI_KENAR:
