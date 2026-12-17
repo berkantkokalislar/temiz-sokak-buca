@@ -102,6 +102,17 @@ class OlayDetayi(OlayOzeti):
     bildirimler: list[BildirimOzeti]
 
 
+# --- TSB-15: Toplandı ---
+
+
+class ToplandiYaniti(BaseModel):
+    """PATCH /api/olaylar/{id}/toplandi yanıtı."""
+
+    id: int
+    durum: Literal["toplandi"]
+    toplanma_zamani: datetime
+
+
 # --- TSB-16 ---
 class SeffaflikSatiri(BaseModel):
     """GET /api/seffaflik satırı. Ayşe'nin şeffaflık sayfası bu alanları kullanıyor."""
