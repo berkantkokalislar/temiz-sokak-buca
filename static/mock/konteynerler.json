@@ -1,362 +1,362 @@
 [
   {
     "id": 1,
-    "kod": "KNT-001",
-    "mahalle_id": 3,
-    "enlem": 38.394615,
-    "boylam": 27.14225,
-    "adres_tarifi": "Park girişi yanı",
+    "kod": "ADT-01",
+    "mahalle_id": 1,
+    "enlem": 38.383591,
+    "boylam": 27.162508,
+    "adres_tarifi": "Pazar yeri girişi",
     "acik_olay": false
   },
   {
     "id": 2,
-    "kod": "KNT-002",
-    "mahalle_id": 3,
-    "enlem": 38.3917,
-    "boylam": 27.144232,
-    "adres_tarifi": "Okul karşısı",
+    "kod": "ADT-02",
+    "mahalle_id": 1,
+    "enlem": 38.386207,
+    "boylam": 27.161724,
+    "adres_tarifi": "Durak arkası",
     "acik_olay": false
   },
   {
     "id": 3,
-    "kod": "KNT-003",
-    "mahalle_id": 3,
-    "enlem": 38.395392,
-    "boylam": 27.148767,
+    "kod": "ADT-03",
+    "mahalle_id": 1,
+    "enlem": 38.385287,
+    "boylam": 27.164657,
     "adres_tarifi": "Cami yanı",
     "acik_olay": true
   },
   {
     "id": 4,
-    "kod": "KNT-004",
-    "mahalle_id": 3,
-    "enlem": 38.396637,
-    "boylam": 27.142869,
+    "kod": "ADT-04",
+    "mahalle_id": 1,
+    "enlem": 38.381464,
+    "boylam": 27.166074,
     "adres_tarifi": "Market önü",
     "acik_olay": false
   },
   {
     "id": 5,
-    "kod": "KNT-005",
-    "mahalle_id": 3,
-    "enlem": 38.392875,
-    "boylam": 27.142298,
-    "adres_tarifi": "Durak arkası",
-    "acik_olay": false
-  },
-  {
-    "id": 6,
-    "kod": "KNT-006",
-    "mahalle_id": 3,
-    "enlem": 38.391249,
-    "boylam": 27.147054,
+    "kod": "ADT-05",
+    "mahalle_id": 1,
+    "enlem": 38.3813,
+    "boylam": 27.165336,
     "adres_tarifi": "Sokak köşesi",
     "acik_olay": false
   },
   {
+    "id": 6,
+    "kod": "ADT-06",
+    "mahalle_id": 1,
+    "enlem": 38.381559,
+    "boylam": 27.161907,
+    "adres_tarifi": "Park girişi",
+    "acik_olay": false
+  },
+  {
     "id": 7,
-    "kod": "KNT-007",
-    "mahalle_id": 3,
-    "enlem": 38.389712,
-    "boylam": 27.143988,
-    "adres_tarifi": "Apartman otoparkı yanı",
-    "acik_olay": true
-  },
-  {
-    "id": 8,
-    "kod": "KNT-008",
-    "mahalle_id": 3,
-    "enlem": 38.394699,
-    "boylam": 27.147449,
-    "adres_tarifi": "Pazar yeri girişi",
-    "acik_olay": false
-  },
-  {
-    "id": 9,
-    "kod": "KNT-009",
-    "mahalle_id": 3,
-    "enlem": 38.391264,
-    "boylam": 27.147893,
-    "adres_tarifi": "Sağlık ocağı karşısı",
-    "acik_olay": false
-  },
-  {
-    "id": 10,
-    "kod": "KNT-010",
-    "mahalle_id": 3,
-    "enlem": 38.395975,
-    "boylam": 27.142065,
-    "adres_tarifi": "Ana cadde kavşağı",
-    "acik_olay": false
-  },
-  {
-    "id": 11,
-    "kod": "KNT-011",
-    "mahalle_id": 3,
-    "enlem": 38.395947,
-    "boylam": 27.148981,
-    "adres_tarifi": "Spor sahası yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 12,
-    "kod": "KNT-012",
-    "mahalle_id": 3,
-    "enlem": 38.392222,
-    "boylam": 27.143555,
+    "kod": "ADT-07",
+    "mahalle_id": 1,
+    "enlem": 38.384396,
+    "boylam": 27.169269,
     "adres_tarifi": "Muhtarlık önü",
     "acik_olay": true
   },
   {
-    "id": 13,
-    "kod": "KNT-013",
-    "mahalle_id": 3,
-    "enlem": 38.397158,
-    "boylam": 27.145366,
-    "adres_tarifi": "Fırın yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 14,
-    "kod": "KNT-014",
-    "mahalle_id": 2,
-    "enlem": 38.375742,
-    "boylam": 27.179967,
-    "adres_tarifi": "Park girişi yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 15,
-    "kod": "KNT-015",
-    "mahalle_id": 2,
-    "enlem": 38.38178,
-    "boylam": 27.185037,
+    "id": 8,
+    "kod": "ADT-08",
+    "mahalle_id": 1,
+    "enlem": 38.38199,
+    "boylam": 27.163232,
     "adres_tarifi": "Okul karşısı",
-    "acik_olay": true
+    "acik_olay": false
   },
   {
-    "id": 16,
-    "kod": "KNT-016",
-    "mahalle_id": 2,
-    "enlem": 38.381457,
-    "boylam": 27.186297,
+    "id": 9,
+    "kod": "ADT-09",
+    "mahalle_id": 1,
+    "enlem": 38.386019,
+    "boylam": 27.170477,
+    "adres_tarifi": "Pazar yeri girişi",
+    "acik_olay": false
+  },
+  {
+    "id": 10,
+    "kod": "ADT-10",
+    "mahalle_id": 1,
+    "enlem": 38.385617,
+    "boylam": 27.164967,
+    "adres_tarifi": "Durak arkası",
+    "acik_olay": false
+  },
+  {
+    "id": 11,
+    "kod": "ADT-11",
+    "mahalle_id": 1,
+    "enlem": 38.38881,
+    "boylam": 27.161466,
     "adres_tarifi": "Cami yanı",
     "acik_olay": false
   },
   {
-    "id": 17,
-    "kod": "KNT-017",
-    "mahalle_id": 2,
-    "enlem": 38.37929,
-    "boylam": 27.188731,
+    "id": 12,
+    "kod": "ADT-12",
+    "mahalle_id": 1,
+    "enlem": 38.387868,
+    "boylam": 27.163896,
     "adres_tarifi": "Market önü",
+    "acik_olay": true
+  },
+  {
+    "id": 13,
+    "kod": "ADT-13",
+    "mahalle_id": 1,
+    "enlem": 38.382154,
+    "boylam": 27.162178,
+    "adres_tarifi": "Sokak köşesi",
+    "acik_olay": false
+  },
+  {
+    "id": 14,
+    "kod": "ADT-14",
+    "mahalle_id": 1,
+    "enlem": 38.383468,
+    "boylam": 27.169161,
+    "adres_tarifi": "Park girişi",
+    "acik_olay": false
+  },
+  {
+    "id": 15,
+    "kod": "ADT-15",
+    "mahalle_id": 1,
+    "enlem": 38.382446,
+    "boylam": 27.166816,
+    "adres_tarifi": "Muhtarlık önü",
+    "acik_olay": false
+  },
+  {
+    "id": 16,
+    "kod": "ADT-16",
+    "mahalle_id": 1,
+    "enlem": 38.386111,
+    "boylam": 27.164724,
+    "adres_tarifi": "Okul karşısı",
+    "acik_olay": false
+  },
+  {
+    "id": 17,
+    "kod": "ADT-17",
+    "mahalle_id": 1,
+    "enlem": 38.385382,
+    "boylam": 27.161628,
+    "adres_tarifi": "Pazar yeri girişi",
     "acik_olay": false
   },
   {
     "id": 18,
-    "kod": "KNT-018",
-    "mahalle_id": 2,
-    "enlem": 38.378028,
-    "boylam": 27.18452,
+    "kod": "ADT-18",
+    "mahalle_id": 1,
+    "enlem": 38.381477,
+    "boylam": 27.16306,
     "adres_tarifi": "Durak arkası",
     "acik_olay": false
   },
   {
     "id": 19,
-    "kod": "KNT-019",
-    "mahalle_id": 2,
-    "enlem": 38.381635,
-    "boylam": 27.185185,
-    "adres_tarifi": "Sokak köşesi",
-    "acik_olay": false
-  },
-  {
-    "id": 20,
-    "kod": "KNT-020",
-    "mahalle_id": 2,
-    "enlem": 38.381894,
-    "boylam": 27.184774,
-    "adres_tarifi": "Apartman otoparkı yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 21,
-    "kod": "KNT-021",
-    "mahalle_id": 2,
-    "enlem": 38.380637,
-    "boylam": 27.179458,
-    "adres_tarifi": "Pazar yeri girişi",
-    "acik_olay": true
-  },
-  {
-    "id": 22,
-    "kod": "KNT-022",
-    "mahalle_id": 2,
-    "enlem": 38.376823,
-    "boylam": 27.181894,
-    "adres_tarifi": "Sağlık ocağı karşısı",
-    "acik_olay": false
-  },
-  {
-    "id": 23,
-    "kod": "KNT-023",
-    "mahalle_id": 2,
-    "enlem": 38.375638,
-    "boylam": 27.181328,
-    "adres_tarifi": "Ana cadde kavşağı",
-    "acik_olay": false
-  },
-  {
-    "id": 24,
-    "kod": "KNT-024",
-    "mahalle_id": 2,
-    "enlem": 38.375808,
-    "boylam": 27.18178,
-    "adres_tarifi": "Spor sahası yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 25,
-    "kod": "KNT-025",
-    "mahalle_id": 2,
-    "enlem": 38.380085,
-    "boylam": 27.182648,
-    "adres_tarifi": "Muhtarlık önü",
-    "acik_olay": false
-  },
-  {
-    "id": 26,
-    "kod": "KNT-026",
-    "mahalle_id": 2,
-    "enlem": 38.377961,
-    "boylam": 27.181095,
-    "adres_tarifi": "Fırın yanı",
-    "acik_olay": true
-  },
-  {
-    "id": 27,
-    "kod": "KNT-027",
+    "kod": "ADT-19",
     "mahalle_id": 1,
-    "enlem": 38.383136,
-    "boylam": 27.170367,
-    "adres_tarifi": "Park girişi yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 28,
-    "kod": "KNT-028",
-    "mahalle_id": 1,
-    "enlem": 38.386184,
-    "boylam": 27.167091,
-    "adres_tarifi": "Okul karşısı",
-    "acik_olay": false
-  },
-  {
-    "id": 29,
-    "kod": "KNT-029",
-    "mahalle_id": 1,
-    "enlem": 38.382369,
-    "boylam": 27.168291,
+    "enlem": 38.386443,
+    "boylam": 27.165276,
     "adres_tarifi": "Cami yanı",
     "acik_olay": false
   },
   {
-    "id": 30,
-    "kod": "KNT-030",
+    "id": 20,
+    "kod": "ADT-20",
     "mahalle_id": 1,
-    "enlem": 38.382307,
-    "boylam": 27.164795,
+    "enlem": 38.383513,
+    "boylam": 27.166856,
     "adres_tarifi": "Market önü",
-    "acik_olay": true
-  },
-  {
-    "id": 31,
-    "kod": "KNT-031",
-    "mahalle_id": 1,
-    "enlem": 38.388916,
-    "boylam": 27.1674,
-    "adres_tarifi": "Durak arkası",
     "acik_olay": false
   },
   {
-    "id": 32,
-    "kod": "KNT-032",
+    "id": 21,
+    "kod": "ADT-21",
     "mahalle_id": 1,
-    "enlem": 38.385456,
-    "boylam": 27.167846,
+    "enlem": 38.384625,
+    "boylam": 27.163998,
     "adres_tarifi": "Sokak köşesi",
-    "acik_olay": false
-  },
-  {
-    "id": 33,
-    "kod": "KNT-033",
-    "mahalle_id": 1,
-    "enlem": 38.387743,
-    "boylam": 27.16876,
-    "adres_tarifi": "Apartman otoparkı yanı",
-    "acik_olay": false
-  },
-  {
-    "id": 34,
-    "kod": "KNT-034",
-    "mahalle_id": 1,
-    "enlem": 38.382832,
-    "boylam": 27.161321,
-    "adres_tarifi": "Pazar yeri girişi",
-    "acik_olay": false
-  },
-  {
-    "id": 35,
-    "kod": "KNT-035",
-    "mahalle_id": 1,
-    "enlem": 38.383524,
-    "boylam": 27.163677,
-    "adres_tarifi": "Sağlık ocağı karşısı",
-    "acik_olay": false
-  },
-  {
-    "id": 36,
-    "kod": "KNT-036",
-    "mahalle_id": 1,
-    "enlem": 38.382688,
-    "boylam": 27.170429,
-    "adres_tarifi": "Ana cadde kavşağı",
     "acik_olay": true
   },
   {
-    "id": 37,
-    "kod": "KNT-037",
+    "id": 22,
+    "kod": "ADT-22",
     "mahalle_id": 1,
-    "enlem": 38.388011,
-    "boylam": 27.164147,
-    "adres_tarifi": "Spor sahası yanı",
+    "enlem": 38.387355,
+    "boylam": 27.16799,
+    "adres_tarifi": "Park girişi",
     "acik_olay": false
   },
   {
-    "id": 38,
-    "kod": "KNT-038",
+    "id": 23,
+    "kod": "ADT-23",
     "mahalle_id": 1,
-    "enlem": 38.386244,
-    "boylam": 27.164956,
+    "enlem": 38.382953,
+    "boylam": 27.166744,
     "adres_tarifi": "Muhtarlık önü",
     "acik_olay": false
   },
   {
-    "id": 39,
-    "kod": "KNT-039",
+    "id": 24,
+    "kod": "ADT-24",
     "mahalle_id": 1,
-    "enlem": 38.388316,
-    "boylam": 27.165589,
-    "adres_tarifi": "Fırın yanı",
+    "enlem": 38.385202,
+    "boylam": 27.169751,
+    "adres_tarifi": "Okul karşısı",
+    "acik_olay": false
+  },
+  {
+    "id": 25,
+    "kod": "ADT-25",
+    "mahalle_id": 1,
+    "enlem": 38.386836,
+    "boylam": 27.163879,
+    "adres_tarifi": "Pazar yeri girişi",
+    "acik_olay": false
+  },
+  {
+    "id": 26,
+    "kod": "ADT-26",
+    "mahalle_id": 1,
+    "enlem": 38.388841,
+    "boylam": 27.162181,
+    "adres_tarifi": "Durak arkası",
+    "acik_olay": false
+  },
+  {
+    "id": 27,
+    "kod": "ADT-27",
+    "mahalle_id": 1,
+    "enlem": 38.384345,
+    "boylam": 27.168571,
+    "adres_tarifi": "Cami yanı",
+    "acik_olay": false
+  },
+  {
+    "id": 28,
+    "kod": "ADT-28",
+    "mahalle_id": 1,
+    "enlem": 38.382216,
+    "boylam": 27.16589,
+    "adres_tarifi": "Market önü",
+    "acik_olay": false
+  },
+  {
+    "id": 29,
+    "kod": "ADT-29",
+    "mahalle_id": 1,
+    "enlem": 38.381314,
+    "boylam": 27.167682,
+    "adres_tarifi": "Sokak köşesi",
+    "acik_olay": false
+  },
+  {
+    "id": 30,
+    "kod": "ADT-30",
+    "mahalle_id": 1,
+    "enlem": 38.387117,
+    "boylam": 27.16673,
+    "adres_tarifi": "Park girişi",
+    "acik_olay": true
+  },
+  {
+    "id": 31,
+    "kod": "ADT-31",
+    "mahalle_id": 1,
+    "enlem": 38.388004,
+    "boylam": 27.164137,
+    "adres_tarifi": "Muhtarlık önü",
+    "acik_olay": false
+  },
+  {
+    "id": 32,
+    "kod": "ADT-32",
+    "mahalle_id": 1,
+    "enlem": 38.386562,
+    "boylam": 27.166944,
+    "adres_tarifi": "Okul karşısı",
+    "acik_olay": false
+  },
+  {
+    "id": 33,
+    "kod": "ADT-33",
+    "mahalle_id": 1,
+    "enlem": 38.385639,
+    "boylam": 27.165562,
+    "adres_tarifi": "Pazar yeri girişi",
+    "acik_olay": false
+  },
+  {
+    "id": 34,
+    "kod": "ADT-34",
+    "mahalle_id": 1,
+    "enlem": 38.38772,
+    "boylam": 27.170447,
+    "adres_tarifi": "Durak arkası",
+    "acik_olay": false
+  },
+  {
+    "id": 35,
+    "kod": "ADT-35",
+    "mahalle_id": 1,
+    "enlem": 38.384793,
+    "boylam": 27.167642,
+    "adres_tarifi": "Cami yanı",
+    "acik_olay": false
+  },
+  {
+    "id": 36,
+    "kod": "ADT-36",
+    "mahalle_id": 1,
+    "enlem": 38.381485,
+    "boylam": 27.168015,
+    "adres_tarifi": "Market önü",
+    "acik_olay": false
+  },
+  {
+    "id": 37,
+    "kod": "ADT-37",
+    "mahalle_id": 1,
+    "enlem": 38.386177,
+    "boylam": 27.170931,
+    "adres_tarifi": "Sokak köşesi",
+    "acik_olay": false
+  },
+  {
+    "id": 38,
+    "kod": "ADT-38",
+    "mahalle_id": 1,
+    "enlem": 38.387575,
+    "boylam": 27.163846,
+    "adres_tarifi": "Park girişi",
+    "acik_olay": false
+  },
+  {
+    "id": 39,
+    "kod": "ADT-39",
+    "mahalle_id": 1,
+    "enlem": 38.384086,
+    "boylam": 27.167687,
+    "adres_tarifi": "Muhtarlık önü",
     "acik_olay": false
   },
   {
     "id": 40,
-    "kod": "KNT-040",
+    "kod": "ADT-40",
     "mahalle_id": 1,
-    "enlem": 38.383119,
-    "boylam": 27.163466,
-    "adres_tarifi": "Eczane karşısı",
+    "enlem": 38.381181,
+    "boylam": 27.165617,
+    "adres_tarifi": "Okul karşısı",
     "acik_olay": false
   }
 ]

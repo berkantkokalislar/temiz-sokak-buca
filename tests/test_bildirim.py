@@ -6,7 +6,10 @@ import threading
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.main import app
 from app.models import Bildirim, Olay
+from app.routers.bildirim import foto_kaydedici
+from app.services import foto
 from app.services.birlestirme import bildirim_kaydet, takip_kodu_uret
 
 FOTO = ("foto.jpg", b"\xff\xd8\xff sahte jpeg", "image/jpeg")
@@ -132,3 +135,14 @@ def test_es_zamanli_bildirimlerde_tek_acik_olay_kalir(motor, oturum):
     assert len(olaylar) == 1
     assert olaylar[0].bildirim_sayisi == adet
     assert oturum.scalar(select(func.count()).select_from(Bildirim)) == adet
+
+
+def test_islenemeyen_foto_422_doner(istemci):
+    """TSB-30: bozuk ya da çok büyük fotoğraf 500 değil 422 dönmeli."""
+    def bozuk_kaydedici(icerik, tur):
+        raise foto.FotoIslenemedi("Fotoğraf çözümlenemedi")
+
+    app.dependency_overrides[foto_kaydedici] = lambda: bozuk_kaydedici
+    cevap = gonder(istemci)
+    assert cevap.status_code == 422
+    assert cevap.json()["detail"] == "Fotoğraf açılamadı, başka bir fotoğraf deneyin"

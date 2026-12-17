@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class BildirimYaniti(BaseModel):
@@ -41,3 +41,82 @@ class KonteynerYaniti(BaseModel):
     boylam: float
     adres_tarifi: str | None
     acik_olay: bool
+
+
+# --- TSB-12: belediye paneli girişi ---
+
+
+class GirisIstegi(BaseModel):
+    """POST /api/auth/giris gövdesi."""
+
+    eposta: str = Field(min_length=3, max_length=254, examples=["ekip1@temizsokak.com"])
+    sifre: str = Field(min_length=1, max_length=200)
+
+
+class GirisYaniti(BaseModel):
+    """Giriş başarılıysa: panel isteklerinde Authorization: Bearer <token> olarak gönderilir."""
+
+    token: str
+    rol: Literal["ekip", "yonetici"]
+
+
+class KullaniciYaniti(BaseModel):
+    """GET /api/auth/ben: token'ın sahibi."""
+
+    eposta: str
+    rol: Literal["ekip", "yonetici"]
+
+
+# --- TSB-14: belediye paneli olay listesi ve detayı ---
+
+
+class OlayOzeti(BaseModel):
+    """GET /api/olaylar satırı. Ayşe'nin static/mock/olaylar.json'u ile aynı alanlar."""
+
+    id: int
+    konteyner_id: int
+    konteyner_kod: str
+    adres_tarifi: str | None
+    enlem: float
+    boylam: float
+    bildirim_sayisi: int
+    acilis_zamani: datetime
+    bekleme_saati: int
+    hassas_yakin: bool
+    skor: int
+
+
+class BildirimOzeti(BaseModel):
+    """Olay detayındaki bildirim. foto_url 5 dk geçerli; alınamazsa null."""
+
+    foto_url: str | None
+    aciklama: str | None
+    olusturma_zamani: datetime
+
+
+class OlayDetayi(OlayOzeti):
+    """GET /api/olaylar/{id}. Toplanmış olayda bekleme ve skor toplanma anına göre hesaplanır."""
+
+    durum: Literal["acik", "toplandi"]
+    toplanma_zamani: datetime | None
+    bildirimler: list[BildirimOzeti]
+
+
+# --- TSB-15: Toplandı ---
+
+
+class ToplandiYaniti(BaseModel):
+    """PATCH /api/olaylar/{id}/toplandi yanıtı."""
+
+    id: int
+    durum: Literal["toplandi"]
+    toplanma_zamani: datetime
+
+
+# --- TSB-16 ---
+class SeffaflikSatiri(BaseModel):
+    """GET /api/seffaflik satırı. Ayşe'nin şeffaflık sayfası bu alanları kullanıyor."""
+
+    mahalle: str
+    toplanan_olay: int
+    ort_saat: float
