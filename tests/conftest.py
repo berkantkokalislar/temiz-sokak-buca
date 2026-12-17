@@ -8,9 +8,11 @@ Yerelde: docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:16
 DİKKAT: Bu veritabanındaki her şey silinir. Supabase adresini asla buraya yazmayın.
 """
 
+import json
 import os
 from pathlib import Path
 
+import bcrypt
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
@@ -20,6 +22,7 @@ from app.db import baglanti_adresi, oturum_al
 from app.main import app
 from app.models import Konteyner, Mahalle
 from app.routers.bildirim import foto_kaydedici
+from app.services.guvenlik import PanelKullanicisi, token_uret
 
 SEMA = Path(__file__).resolve().parent.parent / "sql" / "001_sema.sql"
 TEST_ADRESI = os.environ.get("TEST_DATABASE_URL")
@@ -89,3 +92,43 @@ def istemci(motor, oturum, monkeypatch):
 def ikinci_istemci(istemci):
     """Başka bir IP'den gelen istemci (TSB-11 spam kuralı aynı IP'yi 1 saat engelliyor)."""
     return TestClient(app, client=("10.0.0.2", 50000))
+
+
+# --- TSB-12: panel hesapları (veritabanı gerektirmez) ---
+
+TEST_SIFRESI = "test-sifre-123"
+TEST_YONETICI = "yonetici@test.com"
+TEST_EKIP = "ekip@test.com"
+
+
+@pytest.fixture
+def panel_hesaplari(monkeypatch):
+    """1 yönetici + 1 ekip hesabı; ikisinin şifresi de TEST_SIFRESI."""
+    sifre_hash = bcrypt.hashpw(TEST_SIFRESI.encode(), bcrypt.gensalt(rounds=4)).decode()
+    monkeypatch.setenv(
+        "PANEL_KULLANICILARI",
+        json.dumps(
+            [
+                {"eposta": TEST_YONETICI, "sifre_hash": sifre_hash, "rol": "yonetici"},
+                {"eposta": TEST_EKIP, "sifre_hash": sifre_hash, "rol": "ekip"},
+            ]
+        ),
+    )
+    monkeypatch.setenv("JWT_SECRET", "test-jwt-anahtari-en-az-32-karakter-uzunlukta")
+    return sifre_hash
+
+
+def _baslik(eposta: str, rol: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {token_uret(PanelKullanicisi(eposta, '', rol))}"}
+
+
+@pytest.fixture
+def yonetici_basligi(panel_hesaplari) -> dict[str, str]:
+    """Yönetici olarak istek: istemci.get(..., headers=yonetici_basligi)"""
+    return _baslik(TEST_YONETICI, "yonetici")
+
+
+@pytest.fixture
+def ekip_basligi(panel_hesaplari) -> dict[str, str]:
+    """Ekip olarak istek: istemci.get(..., headers=ekip_basligi)"""
+    return _baslik(TEST_EKIP, "ekip")

@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class BildirimYaniti(BaseModel):
@@ -41,6 +41,30 @@ class KonteynerYaniti(BaseModel):
     boylam: float
     adres_tarifi: str | None
     acik_olay: bool
+
+
+# --- TSB-12: belediye paneli girişi ---
+
+
+class GirisIstegi(BaseModel):
+    """POST /api/auth/giris gövdesi."""
+
+    eposta: str = Field(min_length=3, max_length=254, examples=["ekip1@temizsokak.com"])
+    sifre: str = Field(min_length=1, max_length=200)
+
+
+class GirisYaniti(BaseModel):
+    """Giriş başarılıysa: panel isteklerinde Authorization: Bearer <token> olarak gönderilir."""
+
+    token: str
+    rol: Literal["ekip", "yonetici"]
+
+
+class KullaniciYaniti(BaseModel):
+    """GET /api/auth/ben: token'ın sahibi."""
+
+    eposta: str
+    rol: Literal["ekip", "yonetici"]
 
 
 # --- TSB-16 ---

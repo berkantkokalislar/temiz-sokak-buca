@@ -21,3 +21,6 @@ services:
         generateValue: true
       - key: IP_TUZU
         generateValue: true
+      # TSB-12: belediye paneli hesapları (JSON). Değer Render panelinden elle girilir.
+      - key: PANEL_KULLANICILARI
+        sync: false
