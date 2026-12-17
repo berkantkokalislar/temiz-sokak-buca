@@ -1,0 +1,27 @@
+{
+  "id": 48,
+  "konteyner_id": 30,
+  "konteyner_kod": "ADT-30",
+  "adres_tarifi": "Park girişi",
+  "enlem": 38.387117,
+  "boylam": 27.16673,
+  "bildirim_sayisi": 2,
+  "acilis_zamani": "2026-12-17T06:00:00Z",
+  "bekleme_saati": 12,
+  "hassas_yakin": false,
+  "skor": 32,
+  "durum": "acik",
+  "toplanma_zamani": null,
+  "bildirimler": [
+    {
+      "foto_url": "/mock/ornek-foto.jpg",
+      "aciklama": "Konteynerin kapağı kapanmıyor, poşetler yere taşmış.",
+      "olusturma_zamani": "2026-12-17T06:00:00Z"
+    },
+    {
+      "foto_url": "/mock/ornek-foto.jpg",
+      "aciklama": null,
+      "olusturma_zamani": "2026-12-17T13:00:00Z"
+    }
+  ]
+}
