@@ -100,3 +100,12 @@ class OlayDetayi(OlayOzeti):
     durum: Literal["acik", "toplandi"]
     toplanma_zamani: datetime | None
     bildirimler: list[BildirimOzeti]
+
+
+# --- TSB-16 ---
+class SeffaflikSatiri(BaseModel):
+    """GET /api/seffaflik satırı. Ayşe'nin şeffaflık sayfası bu alanları kullanıyor."""
+
+    mahalle: str
+    toplanan_olay: int
+    ort_saat: float
