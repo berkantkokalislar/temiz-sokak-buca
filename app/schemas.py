@@ -120,3 +120,19 @@ class SeffaflikSatiri(BaseModel):
     mahalle: str
     toplanan_olay: int
     ort_saat: float
+
+
+# --- TSB-17: yönetici içe aktarma ---
+
+
+class KonteynerAktarmaYaniti(BaseModel):
+    """POST /api/admin/konteynerler/ice-aktar"""
+
+    eklenen: int
+    guncellenen: int
+
+
+class HassasAktarmaYaniti(BaseModel):
+    """POST /api/admin/hassas-noktalar/ice-aktar"""
+
+    hassas_isaretlenen: int

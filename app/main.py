@@ -3,7 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import auth, bildirim, konteyner, olay, seffaflik, takip
+from app.routers import admin, auth, bildirim, konteyner, olay, seffaflik, takip
 
 STATIC_KLASORU = Path(__file__).resolve().parent.parent / "static"
 
@@ -27,6 +27,7 @@ app.include_router(takip.router)
 app.include_router(auth.router)
 app.include_router(olay.router)
 app.include_router(seffaflik.router)
+app.include_router(admin.router)
 
 # Statik sayfalar EN SONDA bağlanır; yoksa API adreslerinin önüne geçer.
 app.mount("/", StaticFiles(directory=STATIC_KLASORU, html=True), name="static")
