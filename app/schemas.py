@@ -100,3 +100,14 @@ class OlayDetayi(OlayOzeti):
     durum: Literal["acik", "toplandi"]
     toplanma_zamani: datetime | None
     bildirimler: list[BildirimOzeti]
+
+
+# --- TSB-15: Toplandı ---
+
+
+class ToplandiYaniti(BaseModel):
+    """PATCH /api/olaylar/{id}/toplandi yanıtı."""
+
+    id: int
+    durum: Literal["toplandi"]
+    toplanma_zamani: datetime
