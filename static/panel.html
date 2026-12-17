@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Belediye paneli · Temiz Sokak Buca</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/css/stil.css" />
+    <link rel="stylesheet" href="/css/panel.css" />
+  </head>
+  <body>
+    <header class="ust-menu">
+      <nav class="container">
+        <ul>
+          <li><a href="/" class="marka">Temiz Sokak Buca</a></li>
+        </ul>
+        <ul>
+          <li><a href="/">Harita</a></li>
+          <li><a href="/takip.html">Takip</a></li>
+          <li><a href="/seffaflik.html">Şeffaflık</a></li>
+          <li><a href="/panel.html" aria-current="page">Belediye</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container sayfa panel">
+      <!-- Giriş ekranı -->
+      <section id="giris-bolumu" class="giris-bolumu" hidden>
+        <article class="giris-kart">
+          <h1>Belediye paneli</h1>
+          <p>Taşan konteynerleri öncelik sırasıyla görmek için ekip hesabınızla giriş yapın.</p>
+
+          <form id="giris-form" novalidate>
+            <label>
+              E-posta
+              <input id="giris-eposta" name="eposta" type="email" autocomplete="username" required />
+            </label>
+            <label>
+              Şifre
+              <input id="giris-sifre" name="sifre" type="password" autocomplete="current-password" required />
+            </label>
+            <p id="giris-hata" class="panel-hata" role="alert" hidden></p>
+            <button type="submit">Giriş yap</button>
+          </form>
+        </article>
+      </section>
+
+      <!-- Giriş sonrası: liste + harita -->
+      <section id="is-bolumu" hidden>
+        <div class="panel-ust">
+          <div>
+            <h1>Açık taşmalar</h1>
+            <p id="liste-bilgi" class="panel-bilgi" aria-live="polite"></p>
+          </div>
+          <div class="panel-ust-dugmeler">
+            <button id="yenile-buton" type="button" class="secondary outline">Yenile</button>
+            <button id="cikis-buton" type="button" class="secondary">Çıkış</button>
+          </div>
+        </div>
+
+        <p id="panel-uyari" class="panel-hata" role="alert" hidden></p>
+        <p id="panel-bildirim" class="panel-bildirim" role="status" hidden></p>
+
+        <div class="panel-izgara">
+          <div class="liste-kutu">
+            <p id="bos-mesaj" class="bos-mesaj" hidden>Şu an açık olay yok.</p>
+            <ol id="olay-listesi" class="olay-listesi"></ol>
+            <details class="skor-aciklama">
+              <summary>Öncelik skoru nasıl hesaplanıyor?</summary>
+              <p>
+                Bildirim sayısı × 10 (en fazla 50) + bekleme saati (en fazla 30) + konteynerin
+                150 m yakınında okul, sağlık ocağı ya da pazar yeri varsa 20. En yüksek skor 100.
+              </p>
+            </details>
+          </div>
+          <div id="panel-harita" class="panel-harita" aria-label="Açık taşmaların haritası"></div>
+        </div>
+
+        <p class="lejant panel-lejant">
+          <span><span class="nokta skor-yuksek"></span>70 ve üstü</span>
+          <span><span class="nokta skor-orta"></span>40–69</span>
+          <span><span class="nokta skor-dusuk"></span>40'ın altı</span>
+        </p>
+      </section>
+
+      <!-- Olay detayı -->
+      <dialog id="detay-dialog">
+        <article>
+          <header>
+            <button type="button" class="kapat" aria-label="Kapat" rel="prev" data-kapat></button>
+            <h2 id="detay-baslik">Olay</h2>
+            <p id="detay-adres" class="detay-adres"></p>
+          </header>
+
+          <p id="detay-yukleniyor" aria-busy="true">Yükleniyor…</p>
+          <p id="detay-hata" class="panel-hata" role="alert" hidden></p>
+
+          <div id="detay-icerik" hidden>
+            <dl class="skor-dokum">
+              <div><dt>Bildirim</dt><dd id="dokum-bildirim"></dd></div>
+              <div><dt>Bekleme</dt><dd id="dokum-bekleme"></dd></div>
+              <div><dt>Okul/pazar yakını</dt><dd id="dokum-hassas"></dd></div>
+              <div class="dokum-toplam"><dt>Öncelik skoru</dt><dd id="dokum-skor"></dd></div>
+            </dl>
+
+            <h3>Vatandaş bildirimleri</h3>
+            <ul id="detay-bildirimler" class="detay-bildirimler"></ul>
+          </div>
+
+          <footer id="detay-alt">
+            <div id="toplandi-ilk">
+              <button id="toplandi-buton" type="button">Toplandı</button>
+            </div>
+            <div id="toplandi-onay" class="toplandi-onay" hidden>
+              <p id="toplandi-soru"></p>
+              <div>
+                <button id="onay-vazgec" type="button" class="secondary outline">Vazgeç</button>
+                <button id="onay-evet" type="button">Evet, işaretle</button>
+              </div>
+            </div>
+          </footer>
+        </article>
+      </dialog>
+    </main>
+
+    <footer class="container sayfa-alt">Programlama 2 dönem projesi (öğrenci çalışması)</footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/js/panel.js"></script>
+  </body>
+</html>

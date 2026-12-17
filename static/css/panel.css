@@ -1,0 +1,397 @@
+/* TSB-19: Belediye paneli. Ortak stiller stil.css'te; bu dosya yalnızca bu sayfa için.
+   Skor renkleri: 70+ kırmızı, 40–69 turuncu, 40 altı sarı (harita ve liste aynı). */
+
+.panel {
+  --skor-yuksek: #c62828;
+  --skor-orta: #e67e22;
+  --skor-dusuk: #f2c230;
+  --skor-dusuk-yazi: #4a3b00;
+  /* Pico düğmelerin içinde --pico-color'ı beyaza çeviriyor; satır yazısı için sayfa rengini sakla */
+  --panel-yazi: var(--pico-color);
+}
+
+/* Giriş */
+.giris-bolumu {
+  display: flex;
+  justify-content: center;
+  padding-block: 2rem;
+}
+
+.giris-kart {
+  width: min(26rem, 100%);
+  margin: 0;
+}
+
+.giris-kart h1 {
+  margin-bottom: 0.5rem;
+}
+
+.giris-kart button[type="submit"] {
+  width: 100%;
+}
+
+.panel-hata {
+  color: var(--tsb-kirmizi);
+  font-weight: 600;
+}
+
+/* Üst satır */
+.panel-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.panel-ust h1 {
+  margin-bottom: 0.25rem;
+}
+
+.panel-bilgi {
+  margin: 0;
+  color: var(--pico-muted-color);
+  font-size: 0.9rem;
+}
+
+.panel-ust-dugmeler {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.panel-ust-dugmeler button {
+  margin: 0;
+  padding: 0.45rem 0.9rem;
+}
+
+.panel-bildirim {
+  padding: 0.6rem 1rem;
+  border-left: 3px solid var(--pico-primary);
+  background: var(--pico-card-background-color);
+  font-weight: 600;
+}
+
+/* Liste + harita */
+.panel-izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.liste-kutu {
+  max-height: calc(100vh - var(--tsb-ust-yukseklik) - 11rem);
+  min-height: 420px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.panel-harita {
+  position: sticky;
+  top: calc(var(--tsb-ust-yukseklik) + 1rem);
+  height: calc(100vh - var(--tsb-ust-yukseklik) - 11rem);
+  min-height: 420px;
+  border-radius: var(--pico-border-radius);
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.olay-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.olay-listesi li {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.olay-satir {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  font-weight: 400;
+  color: var(--pico-color);
+  background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  box-shadow: none;
+}
+
+.olay-satir:hover,
+.olay-satir:focus-visible {
+  border-color: var(--pico-primary);
+  color: var(--pico-color);
+  background: var(--pico-card-background-color);
+}
+
+.olay-listesi li.secili .olay-satir {
+  border-color: var(--pico-primary);
+  box-shadow: inset 3px 0 0 var(--pico-primary);
+}
+
+.skor-rozet {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.olay-govde {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.olay-baslik,
+.olay-baslik strong {
+  overflow-wrap: anywhere;
+  color: var(--panel-yazi);
+}
+
+.olay-ayrinti {
+  font-size: 0.875rem;
+  color: var(--pico-muted-color);
+}
+
+.hassas-etiket {
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pico-primary);
+  border: 1px solid var(--pico-primary);
+}
+
+.bos-mesaj {
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--pico-muted-color);
+  border: 1px dashed var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.skor-aciklama {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.skor-aciklama summary {
+  color: var(--pico-muted-color);
+}
+
+/* Skor renkleri: liste rozetleri, harita işaretçileri ve lejant */
+.skor-yuksek {
+  background: var(--skor-yuksek);
+}
+
+.skor-orta {
+  background: var(--skor-orta);
+}
+
+.skor-dusuk {
+  background: var(--skor-dusuk);
+  color: var(--skor-dusuk-yazi);
+}
+
+.panel-lejant {
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Leaflet işaretçisi: skoru içinde yazan daire */
+.skor-isaretci-kutu {
+  background: none;
+  border: none;
+}
+
+.skor-isaretci {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  font: 700 13px/1 system-ui, sans-serif;
+  color: #fff;
+}
+
+.skor-isaretci.skor-dusuk {
+  color: #4a3b00;
+}
+
+.skor-isaretci-kutu.secili .skor-isaretci {
+  outline: 3px solid var(--pico-primary);
+  outline-offset: 2px;
+}
+
+/* Olay detayı */
+#detay-dialog article {
+  width: min(40rem, 100%);
+}
+
+#detay-dialog header h2 {
+  margin-bottom: 0.25rem;
+}
+
+.detay-adres {
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+
+.skor-dokum {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.skor-dokum div {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.skor-dokum dt {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--pico-muted-color);
+  margin: 0;
+}
+
+.skor-dokum dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.skor-dokum .dokum-toplam {
+  border-color: var(--pico-primary);
+}
+
+.skor-dokum .dokum-toplam dd {
+  font-size: 1.25rem;
+}
+
+#detay-dialog h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.detay-bildirimler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.detay-bildirimler li {
+  list-style: none;
+  margin: 0;
+}
+
+.detay-bildirimler img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--pico-border-radius);
+  margin-bottom: 0.5rem;
+}
+
+.detay-bildirimler p {
+  margin: 0 0 0.25rem;
+}
+
+.detay-bildirimler small,
+.aciklama-yok {
+  color: var(--pico-muted-color);
+}
+
+.foto-yok {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--pico-muted-color);
+  border: 1px dashed var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+#detay-dialog footer button {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.toplandi-onay p {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.toplandi-onay div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Telefon ve dar tablet: liste üstte, harita altta */
+@media (max-width: 768px) {
+  .panel-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .liste-kutu {
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .panel-harita {
+    /* Leaflet kutuya position: relative veriyor; masaüstündeki top payı burada kaydırmasın */
+    position: relative;
+    top: auto;
+    height: 60vh;
+    min-height: 300px;
+  }
+
+  .skor-dokum {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .panel-ust h1 {
+    font-size: 1.5rem;
+  }
+
+  .olay-satir {
+    padding: 0.6rem 0.7rem;
+    gap: 0.7rem;
+  }
+
+  /* Eldivenle de basılabilsin */
+  #toplandi-buton,
+  #onay-evet {
+    min-height: 3.25rem;
+    font-size: 1.1rem;
+  }
+}
