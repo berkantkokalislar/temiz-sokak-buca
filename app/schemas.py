@@ -41,3 +41,12 @@ class KonteynerYaniti(BaseModel):
     boylam: float
     adres_tarifi: str | None
     acik_olay: bool
+
+
+# --- TSB-16 ---
+class SeffaflikSatiri(BaseModel):
+    """GET /api/seffaflik satırı. Ayşe'nin şeffaflık sayfası bu alanları kullanıyor."""
+
+    mahalle: str
+    toplanan_olay: int
+    ort_saat: float
