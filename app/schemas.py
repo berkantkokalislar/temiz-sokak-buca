@@ -122,6 +122,39 @@ class SeffaflikSatiri(BaseModel):
     ort_saat: float
 
 
+# --- TSB-32: önerilen toplama rotası ---
+
+
+class RotaBaslangici(BaseModel):
+    """Araçların çıktığı yer; durak sayılmaz."""
+
+    ad: str
+    enlem: float
+    boylam: float
+
+
+class RotaDuragi(BaseModel):
+    """Rotadaki bir durak. onceki_mesafe_m kuş uçuşudur; ilk durakta garajdan ölçülür."""
+
+    sira: int
+    olay_id: int
+    konteyner_kod: str
+    adres_tarifi: str | None
+    enlem: float
+    boylam: float
+    skor: int
+    onceki_mesafe_m: int
+
+
+class RotaYaniti(BaseModel):
+    """GET /api/rota yanıtı. acik_olay_sayisi durak sayısından büyükse kalanlar rotada değil."""
+
+    baslangic: RotaBaslangici
+    duraklar: list[RotaDuragi]
+    toplam_mesafe_m: int
+    acik_olay_sayisi: int
+
+
 # --- TSB-17: yönetici içe aktarma ---
 
 

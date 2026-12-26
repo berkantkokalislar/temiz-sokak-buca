@@ -1,0 +1,108 @@
+/* TSB-32: önerilen toplama rotası (belediye paneli) */
+.rota-kutu {
+  margin-bottom: 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #1b4f8f;
+  border-radius: var(--pico-border-radius);
+}
+
+.rota-kutu h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.rota-kutu > p {
+  margin: 0 0 0.6rem;
+  font-size: 0.875rem;
+  color: var(--pico-muted-color);
+}
+
+.rota-kutu > .panel-hata {
+  color: var(--pico-del-color);
+}
+
+.rota-duraklar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+}
+
+.rota-duraklar li {
+  list-style: none;
+  margin: 0;
+}
+
+.rota-durak {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  margin: 0;
+  padding: 0.4rem 0.7rem 0.4rem 0.45rem;
+  color: var(--panel-yazi);
+  background: transparent;
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.rota-durak:hover,
+.rota-durak:focus-visible {
+  color: var(--panel-yazi);
+  background: transparent;
+  border-color: #1b4f8f;
+}
+
+.rota-durak strong {
+  color: inherit;
+}
+
+.rota-durak small {
+  color: var(--pico-muted-color);
+}
+
+.rota-sira {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: #1b4f8f;
+}
+
+.rota-numara-kutu .rota-sira {
+  border: 1px solid #fff;
+}
+
+/* Başlangıç (garaj) */
+.rota-garaj {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.45rem;
+  border-radius: var(--pico-border-radius);
+  background: #e6eef8;
+  color: #143a68;
+}
+
+.rota-garaj strong {
+  color: inherit;
+}
+
+.rota-garaj-isaretci {
+  padding: 0;
+}
+
+.rota-garaj-isaretci .rota-sira {
+  width: 30px;
+  height: 30px;
+  font-size: 0.95rem;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
