@@ -269,6 +269,7 @@ function listeyiCiz() {
 
   const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   $("liste-bilgi").textContent = `${olaylar.length} açık taşma · son güncelleme ${saat}`;
+  document.dispatchEvent(new Event("olaylar-guncellendi")); // rota.js (TSB-32)
 }
 
 async function listeyiYukle() {

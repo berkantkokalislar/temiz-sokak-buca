@@ -1,0 +1,61 @@
+{
+  "baslangic": {
+    "ad": "ESHOT Adatepe Garajı",
+    "enlem": 38.385287,
+    "boylam": 27.186341
+  },
+  "duraklar": [
+    {
+      "sira": 1,
+      "olay_id": 42,
+      "konteyner_kod": "ADT-07",
+      "adres_tarifi": "Muhtarlık önü",
+      "enlem": 38.384396,
+      "boylam": 27.169269,
+      "skor": 68,
+      "onceki_mesafe_m": 1491
+    },
+    {
+      "sira": 2,
+      "olay_id": 48,
+      "konteyner_kod": "ADT-30",
+      "adres_tarifi": "Park girişi",
+      "enlem": 38.387117,
+      "boylam": 27.16673,
+      "skor": 32,
+      "onceki_mesafe_m": 375
+    },
+    {
+      "sira": 3,
+      "olay_id": 45,
+      "konteyner_kod": "ADT-12",
+      "adres_tarifi": "Market önü",
+      "enlem": 38.387868,
+      "boylam": 27.163896,
+      "skor": 96,
+      "onceki_mesafe_m": 261
+    },
+    {
+      "sira": 4,
+      "olay_id": 44,
+      "konteyner_kod": "ADT-03",
+      "adres_tarifi": "Cami yanı",
+      "enlem": 38.385287,
+      "boylam": 27.164657,
+      "skor": 58,
+      "onceki_mesafe_m": 295
+    },
+    {
+      "sira": 5,
+      "olay_id": 47,
+      "konteyner_kod": "ADT-21",
+      "adres_tarifi": "Sokak köşesi",
+      "enlem": 38.384625,
+      "boylam": 27.163998,
+      "skor": 62,
+      "onceki_mesafe_m": 93
+    }
+  ],
+  "toplam_mesafe_m": 2515,
+  "acik_olay_sayisi": 5
+}

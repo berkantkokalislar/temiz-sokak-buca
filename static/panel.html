@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="/css/stil.css" />
     <link rel="stylesheet" href="/css/panel.css" />
+    <link rel="stylesheet" href="/css/rota.css" />
   </head>
   <body>
     <header class="ust-menu">
@@ -54,6 +55,7 @@
             <p id="liste-bilgi" class="panel-bilgi" aria-live="polite"></p>
           </div>
           <div class="panel-ust-dugmeler">
+            <button id="rota-buton" type="button" aria-expanded="false" aria-controls="rota-kutu">Rota öner</button>
             <button id="yenile-buton" type="button" class="secondary outline">Yenile</button>
             <button id="cikis-buton" type="button" class="secondary">Çıkış</button>
           </div>
@@ -61,6 +63,14 @@
 
         <p id="panel-uyari" class="panel-hata" role="alert" hidden></p>
         <p id="panel-bildirim" class="panel-bildirim" role="status" hidden></p>
+
+        <section id="rota-kutu" class="rota-kutu" aria-labelledby="rota-baslik" hidden>
+          <h2 id="rota-baslik">Önerilen rota</h2>
+          <p id="rota-ozet" aria-live="polite"></p>
+          <p id="rota-hata" class="panel-hata" role="alert" hidden></p>
+          <ol id="rota-duraklar" class="rota-duraklar"></ol>
+          <a id="rota-baglanti" target="_blank" rel="noopener noreferrer" hidden>Google Haritalar'da aç</a>
+        </section>
 
         <div class="panel-izgara">
           <div class="liste-kutu">
@@ -128,5 +138,6 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/js/panel.js"></script>
+    <script src="/js/rota.js"></script>
   </body>
 </html>

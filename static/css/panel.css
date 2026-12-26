@@ -215,6 +215,8 @@
 
 /* Leaflet işaretçisi: skoru içinde yazan daire */
 .skor-isaretci-kutu {
+  /* Leaflet role="button" veriyor; Pico'nun düğme iç boşluğu daireyi konumundan kaydırmasın */
+  padding: 0;
   background: none;
   border: none;
 }
