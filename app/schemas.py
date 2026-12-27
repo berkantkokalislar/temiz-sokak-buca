@@ -22,6 +22,9 @@ class TakipYaniti(BaseModel):
     mahalle: str
     bildirim_zamani: datetime
     toplanma_zamani: datetime | None
+    # Ekip gidip toplayamadıysa vatandaşa gösterilen sebep; yoksa ikisi de null
+    toplanamama_metni: str | None
+    toplanamama_zamani: datetime | None
 
 
 class MahalleYaniti(BaseModel):

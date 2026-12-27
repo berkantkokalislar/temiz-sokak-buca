@@ -1,8 +1,13 @@
 """TSB-7: GET /api/takip/{takip_kodu}"""
 
+from typing import get_args
+
+import pytest
 from sqlalchemy import func
 
 from app.models import Olay
+from app.schemas import ToplanamamaSebebi
+from app.services.takip import SEBEP_METINLERI
 
 
 def bildir(istemci):
@@ -71,4 +76,48 @@ def test_ic_bilgiler_yanitta_yok(istemci):
         "mahalle",
         "bildirim_zamani",
         "toplanma_zamani",
+        "toplanamama_metni",
+        "toplanamama_zamani",
     }
+
+
+# --- Toplanamadı: vatandaş sebebi görür ---
+
+
+def toplanamadi(istemci, olay_id, baslik, **govde):
+    yanit = istemci.patch(f"/api/olaylar/{olay_id}/toplanamadi", headers=baslik, json=govde)
+    assert yanit.status_code == 200, yanit.text
+
+
+def test_toplanamadi_yoksa_sebep_bos(istemci):
+    govde = istemci.get(f"/api/takip/{bildir(istemci)['takip_kodu']}").json()
+    assert govde["toplanamama_metni"] is None
+    assert govde["toplanamama_zamani"] is None
+
+
+@pytest.mark.parametrize("sebep", [s for s in get_args(ToplanamamaSebebi) if s != "diger"])
+def test_vatandas_sebebi_gorur_ekip_notunu_gormez(istemci, ekip_basligi, sebep):
+    sonuc = bildir(istemci)
+    toplanamadi(istemci, sonuc["olay_id"], ekip_basligi, sebep=sebep, not_metni="35 ABC 123")
+    yanit = istemci.get(f"/api/takip/{sonuc['takip_kodu']}")
+    govde = yanit.json()
+    assert govde["durum"] == "alindi"
+    assert govde["toplanamama_metni"] == SEBEP_METINLERI[sebep]
+    assert govde["toplanamama_zamani"] is not None
+    assert "35 ABC 123" not in yanit.text
+
+
+def test_diger_sebepte_yazilan_aciklama_gorunur(istemci, ekip_basligi):
+    sonuc = bildir(istemci)
+    toplanamadi(istemci, sonuc["olay_id"], ekip_basligi, sebep="diger", not_metni="Pazar kurulu")
+    govde = istemci.get(f"/api/takip/{sonuc['takip_kodu']}").json()
+    assert govde["toplanamama_metni"] == "Pazar kurulu"
+
+
+def test_sonradan_toplaninca_ikisi_de_gorunur(istemci, ekip_basligi):
+    sonuc = bildir(istemci)
+    toplanamadi(istemci, sonuc["olay_id"], ekip_basligi, sebep="yol_kapali")
+    istemci.patch(f"/api/olaylar/{sonuc['olay_id']}/toplandi", headers=ekip_basligi)
+    govde = istemci.get(f"/api/takip/{sonuc['takip_kodu']}").json()
+    assert govde["durum"] == "toplandi"
+    assert govde["toplanamama_metni"] == "Yol kapalı"

@@ -22,7 +22,7 @@
   color: var(--pico-muted-color);
 }
 
-/* İki adımlı durum çizgisi: Alındı → Toplandı */
+/* Durum çizgisi: Alındı → (Toplanamadı) → Toplandı */
 .durum-cizgisi {
   list-style: none;
   padding: 0;
@@ -89,4 +89,34 @@
 
 .adim.tamam strong {
   color: var(--pico-color);
+}
+
+/* Ekip toplayamadı: turuncu, ünlem işaretli; yalnızca kayıt varsa görünür */
+.durum-cizgisi .adim[hidden] {
+  display: none;
+}
+
+.adim.uyari .adim-isaret {
+  border-color: #c2570c;
+  background: #c2570c;
+  display: grid;
+  place-items: center;
+}
+
+.adim.uyari .adim-isaret::before {
+  content: "!";
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.adim.uyari strong {
+  color: var(--pico-color);
+}
+
+.adim-sebep {
+  display: block;
+  color: var(--pico-color);
+  overflow-wrap: anywhere;
 }
