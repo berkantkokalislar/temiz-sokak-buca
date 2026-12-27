@@ -1,7 +1,7 @@
 // TSB-19: Belediye paneli
 //
 // Giriş (TSB-12) → skora göre sıralı açık olaylar ve harita (TSB-14) → olay detayı →
-// "Toplandı" (TSB-15). Backend olmadan denemek istersen MOCK_VERI'yi true yap:
+// "Toplandı" (TSB-15) ya da sebebiyle "Toplanamadı" (TSB-31). Backend olmadan denemek istersen MOCK_VERI'yi true yap:
 // static/mock/ altındaki sahte dosyalar okunur ve her şifre kabul edilir.
 const MOCK_VERI = false;
 
@@ -20,6 +20,19 @@ const MESAJ = {
   toplandi: "Toplandı olarak işaretlendi.",
   zatenToplandi: "Bu olay zaten toplanmış.",
   bulunamadi: "Olay bulunamadı.",
+  toplanamadi: "Toplanamadı olarak kaydedildi. Olay listede kalıyor.",
+  sebepSec: "Bir sebep seçin.",
+  notYaz: "Diğer seçiliyse kısa bir not yazın.",
+};
+
+// TSB-31: anahtarlar app/schemas.py'deki ToplanamamaSebebi ile aynı olmalı
+const SEBEPLER = {
+  yol_kapali: "Yol kapalı",
+  arac_engeli: "Park etmiş araç engelliyor",
+  arac_arizasi: "Toplama aracı arızalı",
+  konteyner_hasarli: "Konteyner hasarlı",
+  hava_kosullari: "Hava koşulları",
+  diger: "Diğer",
 };
 
 // ---------- Küçük yardımcılar ----------
@@ -43,6 +56,10 @@ function beklemeYaz(saat) {
 
 function zamanYaz(zaman) {
   return new Date(zaman).toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" });
+}
+
+function sebepYaz(olay) {
+  return SEBEPLER[olay.toplanamama_sebebi] || olay.toplanamama_sebebi;
 }
 
 function goster(eleman, metin) {
@@ -94,6 +111,16 @@ const api = MOCK_VERI
         new Response(
           JSON.stringify({ id, durum: "toplandi", toplanma_zamani: new Date().toISOString() })
         ),
+      toplanamadi: async (id, sebep, notMetni) =>
+        new Response(
+          JSON.stringify({
+            id,
+            durum: "acik",
+            toplanamama_sebebi: sebep,
+            toplanamama_notu: notMetni,
+            toplanamama_zamani: new Date().toISOString(),
+          })
+        ),
       ben: async () => new Response("{}"),
     }
   : {
@@ -106,6 +133,12 @@ const api = MOCK_VERI
       liste: () => panelIstegi("/api/olaylar?durum=acik"),
       detay: (id) => panelIstegi(`/api/olaylar/${id}`),
       topla: (id) => panelIstegi(`/api/olaylar/${id}/toplandi`, { method: "PATCH" }),
+      toplanamadi: (id, sebep, notMetni) =>
+        panelIstegi(`/api/olaylar/${id}/toplanamadi`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sebep, not_metni: notMetni }),
+        }),
       ben: () => panelIstegi("/api/auth/ben"),
     };
 
@@ -220,6 +253,12 @@ function satirYap(olay) {
     etiket.textContent = "Okul/pazar yakını";
     govde.append(etiket);
   }
+  if (olay.toplanamama_sebebi) {
+    const etiket = document.createElement("span");
+    etiket.className = "toplanamadi-etiket";
+    etiket.textContent = `Toplanamadı: ${sebepYaz(olay)}`;
+    govde.append(etiket);
+  }
 
   buton.append(rozet, govde);
   buton.addEventListener("click", () => {
@@ -307,6 +346,7 @@ let acikDetay = null;
 function onayiSifirla() {
   $("toplandi-ilk").hidden = false;
   $("toplandi-onay").hidden = true;
+  $("toplanamadi-form").hidden = true;
 }
 
 function bildirimYap(bildirim, sira) {
@@ -357,6 +397,19 @@ function detayiDoldur(veri) {
   $("dokum-bekleme").textContent = `${veri.bekleme_saati} saat → ${s}`;
   $("dokum-hassas").textContent = veri.hassas_yakin ? "Evet → 20" : "Hayır → 0";
   $("dokum-skor").textContent = veri.skor;
+
+  goster(
+    $("detay-toplanamadi"),
+    veri.toplanamama_sebebi
+      ? [
+          `Toplanamadı: ${sebepYaz(veri)}`,
+          veri.toplanamama_notu,
+          zamanYaz(veri.toplanamama_zamani),
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      : ""
+  );
 
   $("detay-bildirimler").replaceChildren(...veri.bildirimler.map((b, i) => bildirimYap(b, i + 1)));
   $("detay-yukleniyor").hidden = true;
@@ -438,6 +491,83 @@ $("onay-evet").addEventListener("click", async () => {
     console.error(hata);
     goster($("detay-hata"), MESAJ.sunucuYok);
     onayiSifirla();
+  } finally {
+    buton.removeAttribute("aria-busy");
+    buton.disabled = false;
+  }
+});
+
+// ---------- Toplanamadı (TSB-31) ----------
+
+const toplanamadiForm = $("toplanamadi-form");
+
+for (const [deger, metin] of Object.entries(SEBEPLER)) {
+  $("toplanamadi-sebep").append(new Option(metin, deger));
+}
+
+function notEtiketiniGuncelle() {
+  const zorunlu = $("toplanamadi-sebep").value === "diger";
+  $("toplanamadi-not-etiket").textContent = zorunlu ? "Not (zorunlu)" : "Not (isteğe bağlı)";
+}
+
+$("toplanamadi-sebep").addEventListener("change", () => {
+  notEtiketiniGuncelle();
+  goster($("toplanamadi-hata"), "");
+});
+
+$("toplanamadi-buton").addEventListener("click", () => {
+  if (!acikDetay) return;
+  toplanamadiForm.reset();
+  notEtiketiniGuncelle();
+  goster($("toplanamadi-hata"), "");
+  $("toplandi-ilk").hidden = true;
+  toplanamadiForm.hidden = false;
+  $("toplanamadi-sebep").focus();
+});
+
+$("toplanamadi-vazgec").addEventListener("click", onayiSifirla);
+
+toplanamadiForm.addEventListener("submit", async (olay) => {
+  olay.preventDefault();
+  const id = acikDetay.id;
+  const sebep = $("toplanamadi-sebep").value;
+  const notMetni = $("toplanamadi-not").value.trim() || null;
+  if (!sebep || (sebep === "diger" && !notMetni)) {
+    goster($("toplanamadi-hata"), sebep ? MESAJ.notYaz : MESAJ.sebepSec);
+    return;
+  }
+
+  const buton = $("toplanamadi-kaydet");
+  buton.setAttribute("aria-busy", "true");
+  buton.disabled = true;
+  try {
+    const yanit = await api.toplanamadi(id, sebep, notMetni);
+    if (yanit.ok) {
+      const kayit = await yanit.json();
+      detayDialog.close();
+      olaylar = olaylar.map((o) =>
+        o.id === id
+          ? {
+              ...o,
+              toplanamama_sebebi: kayit.toplanamama_sebebi,
+              toplanamama_notu: kayit.toplanamama_notu,
+              toplanamama_zamani: kayit.toplanamama_zamani,
+            }
+          : o
+      );
+      listeyiCiz();
+      kisaBildirim(MESAJ.toplanamadi);
+    } else if (yanit.status === 409 || yanit.status === 404) {
+      detayDialog.close();
+      kisaBildirim(yanit.status === 409 ? MESAJ.zatenToplandi : MESAJ.bulunamadi);
+      listeyiYukle();
+    } else {
+      throw new Error(`HTTP ${yanit.status}`);
+    }
+  } catch (hata) {
+    if (hata instanceof OturumHatasi) return;
+    console.error(hata);
+    goster($("toplanamadi-hata"), MESAJ.sunucuYok);
   } finally {
     buton.removeAttribute("aria-busy");
     buton.disabled = false;

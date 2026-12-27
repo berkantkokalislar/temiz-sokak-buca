@@ -9,7 +9,13 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Bildirim, Konteyner, Olay
-from app.schemas import BildirimOzeti, OlayDetayi, OlayOzeti, ToplandiYaniti
+from app.schemas import (
+    BildirimOzeti,
+    OlayDetayi,
+    OlayOzeti,
+    ToplanamadiYaniti,
+    ToplandiYaniti,
+)
 
 # Modül olarak import: testlerde monkeypatch.setattr(foto, "imzali_baglanti", ...) işe yarasın.
 from app.services import foto, skor
@@ -33,6 +39,9 @@ def _ozet_alanlari(olay: Olay, konteyner: Konteyner, an: datetime) -> dict[str, 
         "skor": skor.oncelik_skoru(
             olay.bildirim_sayisi, olay.acilis_zamani, konteyner.hassas_yakin, an
         ),
+        "toplanamama_sebebi": olay.toplanamama_sebebi,
+        "toplanamama_notu": olay.toplanamama_notu,
+        "toplanamama_zamani": olay.toplanamama_zamani,
     }
 
 
@@ -120,3 +129,39 @@ def olayi_topla(oturum: Session, olay_id: int) -> ToplandiYaniti:
         raise OlayZatenToplandi
     oturum.commit()
     return ToplandiYaniti(id=satir.id, durum="toplandi", toplanma_zamani=satir.toplanma_zamani)
+
+
+# --- TSB-31: Toplanamadı ---
+
+
+def olay_toplanamadi(
+    oturum: Session, olay_id: int, sebep: str, not_metni: str | None
+) -> ToplanamadiYaniti:
+    """Ekip gitti ama toplayamadı: sebep yazılır, olay açık kalır ve skoru artmaya devam eder.
+
+    Aynı olay için tekrar çağrılırsa son kayıt geçerli olur. Kapalı olay değişmez.
+    """
+    satir = oturum.execute(
+        update(Olay)
+        .where(Olay.id == olay_id, Olay.durum == "acik")
+        .values(
+            toplanamama_sebebi=sebep,
+            toplanamama_notu=not_metni,
+            toplanamama_zamani=func.now(),
+        )
+        .returning(Olay.toplanamama_zamani)
+        .execution_options(synchronize_session=False)
+    ).first()
+    if satir is None:
+        oturum.rollback()
+        if oturum.get(Olay, olay_id) is None:
+            raise OlayBulunamadi
+        raise OlayZatenToplandi
+    oturum.commit()
+    return ToplanamadiYaniti(
+        id=olay_id,
+        durum="acik",
+        toplanamama_sebebi=sebep,
+        toplanamama_notu=not_metni,
+        toplanamama_zamani=satir.toplanamama_zamani,
+    )

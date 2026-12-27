@@ -25,7 +25,11 @@ create table olaylar (
     durum           text not null default 'acik' check (durum in ('acik', 'toplandi')),
     bildirim_sayisi integer not null default 1,
     acilis_zamani   timestamptz not null default now(),
-    toplanma_zamani timestamptz
+    toplanma_zamani timestamptz,
+    -- TSB-31: son "Toplanamadı" kaydı (var olan veritabanı için: 002_toplanamadi.sql)
+    toplanamama_sebebi text,
+    toplanamama_notu   text,
+    toplanamama_zamani timestamptz
 );
 
 -- Bir konteynerin aynı anda yalnızca bir açık olayı olabilir

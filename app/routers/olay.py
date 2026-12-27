@@ -7,12 +7,19 @@ from sqlalchemy.orm import Session
 
 from app.db import oturum_al
 from app.routers.auth import rol_gerekli
-from app.schemas import OlayDetayi, OlayOzeti, ToplandiYaniti
+from app.schemas import (
+    OlayDetayi,
+    OlayOzeti,
+    ToplanamadiIstegi,
+    ToplanamadiYaniti,
+    ToplandiYaniti,
+)
 from app.services.olay import (
     OlayBulunamadi,
     OlayZatenToplandi,
     acik_olaylar,
     olay_detayi,
+    olay_toplanamadi,
     olayi_topla,
 )
 
@@ -46,6 +53,19 @@ def toplandi(olay_id: int, oturum: Annotated[Session, Depends(oturum_al)]) -> To
     """Olayı kapatır; vatandaşın takip sayfası "Toplandı" gösterir. Kapalı olayda 409."""
     try:
         return olayi_topla(oturum, olay_id)
+    except OlayBulunamadi:
+        raise HTTPException(404, "Olay bulunamadı") from None
+    except OlayZatenToplandi:
+        raise HTTPException(409, "Olay zaten toplandı") from None
+
+
+@router.patch("/olaylar/{olay_id}/toplanamadi", response_model=ToplanamadiYaniti)
+def toplanamadi(
+    olay_id: int, istek: ToplanamadiIstegi, oturum: Annotated[Session, Depends(oturum_al)]
+) -> ToplanamadiYaniti:
+    """Ekip gitti ama toplayamadı: sebep kaydedilir, olay listede açık kalır. Kapalı olayda 409."""
+    try:
+        return olay_toplanamadi(oturum, olay_id, istek.sebep, istek.not_metni)
     except OlayBulunamadi:
         raise HTTPException(404, "Olay bulunamadı") from None
     except OlayZatenToplandi:

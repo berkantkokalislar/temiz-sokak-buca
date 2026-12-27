@@ -50,6 +50,10 @@ class Olay(Base):
         DateTime(timezone=True), server_default=func.now()
     )
     toplanma_zamani: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # TSB-31: ekibin son "Toplanamadı" kaydı; olay açık kalır
+    toplanamama_sebebi: Mapped[str | None]
+    toplanamama_notu: Mapped[str | None]
+    toplanamama_zamani: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Bildirim(Base):

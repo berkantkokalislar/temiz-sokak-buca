@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class BildirimYaniti(BaseModel):
@@ -84,6 +84,10 @@ class OlayOzeti(BaseModel):
     bekleme_saati: int
     hassas_yakin: bool
     skor: int
+    # TSB-31: ekip gidip toplayamadıysa son kayıt; yoksa üçü de null
+    toplanamama_sebebi: str | None
+    toplanamama_notu: str | None
+    toplanamama_zamani: datetime | None
 
 
 class BildirimOzeti(BaseModel):
@@ -169,3 +173,34 @@ class HassasAktarmaYaniti(BaseModel):
     """POST /api/admin/hassas-noktalar/ice-aktar"""
 
     hassas_isaretlenen: int
+
+
+# --- TSB-31: Toplanamadı ---
+
+ToplanamamaSebebi = Literal[
+    "yol_kapali", "arac_engeli", "arac_arizasi", "konteyner_hasarli", "hava_kosullari", "diger"
+]
+
+
+class ToplanamadiIstegi(BaseModel):
+    """PATCH /api/olaylar/{id}/toplanamadi gövdesi. Sebep "diger" ise not zorunlu."""
+
+    sebep: ToplanamamaSebebi
+    not_metni: str | None = Field(default=None, max_length=200)
+
+    @model_validator(mode="after")
+    def notu_denetle(self) -> "ToplanamadiIstegi":
+        self.not_metni = (self.not_metni or "").strip() or None
+        if self.sebep == "diger" and self.not_metni is None:
+            raise ValueError("Sebep diğer ise kısa bir not yazılmalı")
+        return self
+
+
+class ToplanamadiYaniti(BaseModel):
+    """PATCH /api/olaylar/{id}/toplanamadi yanıtı. Olay açık kalır."""
+
+    id: int
+    durum: Literal["acik"]
+    toplanamama_sebebi: ToplanamamaSebebi
+    toplanamama_notu: str | None
+    toplanamama_zamani: datetime

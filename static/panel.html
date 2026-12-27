@@ -114,6 +114,8 @@
               <div class="dokum-toplam"><dt>Öncelik skoru</dt><dd id="dokum-skor"></dd></div>
             </dl>
 
+            <p id="detay-toplanamadi" class="toplanamadi-kutu" hidden></p>
+
             <h3>Vatandaş bildirimleri</h3>
             <ul id="detay-bildirimler" class="detay-bildirimler"></ul>
           </div>
@@ -121,6 +123,7 @@
           <footer id="detay-alt">
             <div id="toplandi-ilk">
               <button id="toplandi-buton" type="button">Toplandı</button>
+              <button id="toplanamadi-buton" type="button" class="secondary outline">Toplanamadı</button>
             </div>
             <div id="toplandi-onay" class="toplandi-onay" hidden>
               <p id="toplandi-soru"></p>
@@ -129,6 +132,23 @@
                 <button id="onay-evet" type="button">Evet, işaretle</button>
               </div>
             </div>
+            <form id="toplanamadi-form" class="toplanamadi-form" novalidate hidden>
+              <label>
+                Neden toplanamadı?
+                <select id="toplanamadi-sebep" required>
+                  <option value="">Sebep seçin</option>
+                </select>
+              </label>
+              <label>
+                <span id="toplanamadi-not-etiket">Not (isteğe bağlı)</span>
+                <input id="toplanamadi-not" type="text" maxlength="200" autocomplete="off" />
+              </label>
+              <p id="toplanamadi-hata" class="panel-hata" role="alert" hidden></p>
+              <div>
+                <button id="toplanamadi-vazgec" type="button" class="secondary outline">Vazgeç</button>
+                <button id="toplanamadi-kaydet" type="submit">Kaydet</button>
+              </div>
+            </form>
           </footer>
         </article>
       </dialog>
