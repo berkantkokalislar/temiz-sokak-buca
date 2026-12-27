@@ -18,6 +18,9 @@ OLAY_ALANLARI = {
     "bekleme_saati",
     "hassas_yakin",
     "skor",
+    "toplanamama_sebebi",
+    "toplanamama_notu",
+    "toplanamama_zamani",
 }
 
 

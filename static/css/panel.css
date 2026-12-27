@@ -354,6 +354,47 @@
   gap: 0.5rem;
 }
 
+/* TSB-31: Toplanamadı */
+.toplanamadi-etiket {
+  align-self: flex-start;
+  margin-top: 0.15rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8a3b00;
+  background: #fdebdc;
+  border: 1px solid #e0a06a;
+}
+
+.toplanamadi-kutu {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid #e67e22;
+  color: #8a3b00;
+  background: #fdebdc;
+  overflow-wrap: anywhere;
+}
+
+#toplandi-ilk:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Pico alt çubuktaki ikinci düğmeye soldan boşluk veriyor */
+#detay-dialog #toplanamadi-buton {
+  margin-left: 0;
+}
+
+.toplanamadi-form {
+  margin: 0;
+  text-align: left;
+}
+
+.toplanamadi-form div {
+  display: flex;
+  gap: 0.5rem;
+}
+
 /* Telefon ve dar tablet: liste üstte, harita altta */
 @media (max-width: 768px) {
   .panel-izgara {
@@ -392,6 +433,8 @@
 
   /* Eldivenle de basılabilsin */
   #toplandi-buton,
+  #toplanamadi-buton,
+  #toplanamadi-kaydet,
   #onay-evet {
     min-height: 3.25rem;
     font-size: 1.1rem;

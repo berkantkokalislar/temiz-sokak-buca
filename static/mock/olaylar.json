@@ -10,7 +10,10 @@
     "acilis_zamani": "2026-12-16T16:00:00Z",
     "bekleme_saati": 26,
     "hassas_yakin": true,
-    "skor": 96
+    "skor": 96,
+    "toplanamama_sebebi": null,
+    "toplanamama_notu": null,
+    "toplanamama_zamani": null
   },
   {
     "id": 42,
@@ -23,7 +26,10 @@
     "acilis_zamani": "2026-12-16T14:00:00Z",
     "bekleme_saati": 28,
     "hassas_yakin": false,
-    "skor": 68
+    "skor": 68,
+    "toplanamama_sebebi": "arac_engeli",
+    "toplanamama_notu": null,
+    "toplanamama_zamani": "2026-12-17T15:30:00Z"
   },
   {
     "id": 47,
@@ -36,7 +42,10 @@
     "acilis_zamani": "2026-12-16T20:00:00Z",
     "bekleme_saati": 22,
     "hassas_yakin": false,
-    "skor": 62
+    "skor": 62,
+    "toplanamama_sebebi": null,
+    "toplanamama_notu": null,
+    "toplanamama_zamani": null
   },
   {
     "id": 44,
@@ -49,7 +58,10 @@
     "acilis_zamani": "2026-12-16T14:00:00Z",
     "bekleme_saati": 28,
     "hassas_yakin": false,
-    "skor": 58
+    "skor": 58,
+    "toplanamama_sebebi": null,
+    "toplanamama_notu": null,
+    "toplanamama_zamani": null
   },
   {
     "id": 48,
@@ -62,6 +74,9 @@
     "acilis_zamani": "2026-12-17T06:00:00Z",
     "bekleme_saati": 12,
     "hassas_yakin": false,
-    "skor": 32
+    "skor": 32,
+    "toplanamama_sebebi": null,
+    "toplanamama_notu": null,
+    "toplanamama_zamani": null
   }
 ]

@@ -10,6 +10,9 @@
   "bekleme_saati": 12,
   "hassas_yakin": false,
   "skor": 32,
+  "toplanamama_sebebi": null,
+  "toplanamama_notu": null,
+  "toplanamama_zamani": null,
   "durum": "acik",
   "toplanma_zamani": null,
   "bildirimler": [

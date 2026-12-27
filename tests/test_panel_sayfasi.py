@@ -25,5 +25,5 @@ def test_panel_dosyalari_sunuluyor():
 def test_panel_gercek_api_kullaniyor():
     kod = istemci.get("/js/panel.js").text
     assert "const MOCK_VERI = false;" in kod
-    for adres in ("/api/auth/giris", "/api/olaylar", "/toplandi", "/api/auth/ben"):
+    for adres in ("/api/auth/giris", "/api/olaylar", "/toplandi", "/toplanamadi", "/api/auth/ben"):
         assert adres in kod, adres
