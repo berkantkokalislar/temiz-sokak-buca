@@ -23,7 +23,8 @@ function hataGoster(mesaj) {
 }
 
 // Yanıt: { takip_kodu, durum ("alindi"|"toplandi"), durum_metni, konteyner_kodu,
-//          mahalle, bildirim_zamani, toplanma_zamani }
+//          mahalle, bildirim_zamani, toplanma_zamani,
+//          toplanamama_metni, toplanamama_zamani (ekip toplayamadıysa, yoksa null) }
 function sonucuGoster(veri) {
   hataKutusu.hidden = true;
 
@@ -31,6 +32,15 @@ function sonucuGoster(veri) {
   document.getElementById("sonuc-konteyner").textContent =
     `Konteyner ${veri.konteyner_kodu} · ${veri.mahalle}`;
   document.getElementById("zaman-alindi").textContent = tarihYaz(veri.bildirim_zamani);
+
+  // Kod değiştirilip yeniden sorgulanınca önceki sonucun sebebi kalmasın
+  document.getElementById("adim-toplanamadi").hidden = !veri.toplanamama_metni;
+  document.getElementById("sebep-toplanamadi").textContent = veri.toplanamama_metni
+    ? `Sebep: ${veri.toplanamama_metni}`
+    : "";
+  document.getElementById("zaman-toplanamadi").textContent = veri.toplanamama_zamani
+    ? tarihYaz(veri.toplanamama_zamani)
+    : "";
 
   const toplandi = veri.durum === "toplandi";
   document.getElementById("adim-toplandi").classList.toggle("tamam", toplandi);

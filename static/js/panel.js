@@ -507,7 +507,9 @@ for (const [deger, metin] of Object.entries(SEBEPLER)) {
 
 function notEtiketiniGuncelle() {
   const zorunlu = $("toplanamadi-sebep").value === "diger";
-  $("toplanamadi-not-etiket").textContent = zorunlu ? "Not (zorunlu)" : "Not (isteğe bağlı)";
+  $("toplanamadi-not-etiket").textContent = zorunlu
+    ? "Sebep (zorunlu, vatandaş da görür)"
+    : "Not (isteğe bağlı, yalnızca ekip görür)";
 }
 
 $("toplanamadi-sebep").addEventListener("change", () => {
